@@ -25,8 +25,8 @@ platform matrix and not a live-provider result. Separately, the non-publishing
 bindings rehearsal on 3 October (run `37112134938`)
 passed eight Node/five Python target builds and installed-artifact smoke jobs
 on Linux, macOS and Windows (Python 3.10/3.13). Build-only cross targets are
-not native-host execution. Registry installation and live deployment checks
-remain open in [LAUNCH.md](LAUNCH.md)'s release gates.
+not native-host execution. The [release record](LAUNCH.md) tracks registry
+installation and live deployment checks separately.
 
 The launch contract is `acceptance-report/0.1`. The dated runs below retain the
 contract and source identity of the artifacts they actually exercised.

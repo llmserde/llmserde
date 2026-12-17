@@ -1,6 +1,6 @@
 # Provider compatibility & contributions
 
-**0.1.0 candidate · [provider registry from the release manifest](#reviewed-declarations-and-upstream-watch).** Find the protocol your application uses.
+**0.1.0 · [provider registry from the release manifest](#reviewed-declarations-and-upstream-watch).** Find the protocol your application uses.
 Open a row to see the implementation,
 the fixture or deployment behind its evidence, and one way to improve it.
 An SDK version identifies a decoder. A deployment observation also needs the

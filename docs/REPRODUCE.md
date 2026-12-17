@@ -444,6 +444,5 @@ express. Passing the boundary suite is not MCP conformance, passing the corpus i
 not complete vendor API coverage, and a projection report is not schema
 validation. Parser acceptance, original-schema validation and provider completion
 stay three separate claims — see
-[SCHEMA-GUARANTEES.md](SCHEMA-GUARANTEES.md). Registry installation and
-cross-platform installs are not established by anything here; they are performed
-and recorded on release day in [LAUNCH.md](LAUNCH.md).
+[SCHEMA-GUARANTEES.md](SCHEMA-GUARANTEES.md). See the [release record](LAUNCH.md)
+for registry installation and platform-specific checks.

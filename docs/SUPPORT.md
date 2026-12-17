@@ -1,9 +1,11 @@
 # Provider support and expansion
 
 **The public 0.1.0 source covers specific provider endpoints and protocols.**
-Registry packages remain unpublished.
-Live deployment verification and registry installation require separate
-execution and records in [LAUNCH.md](LAUNCH.md).
+The Rust adapters and HTTP client are on crates.io as
+[`llmserde-providers` 0.1.0](https://crates.io/crates/llmserde-providers/0.1.0)
+and [`llmserde-client` 0.1.0](https://crates.io/crates/llmserde-client/0.1.0).
+The [release record](LAUNCH.md) tracks package installation checks and live
+deployment evidence separately.
 
 Coverage is recorded per wire surface and named configuration. Fixture replay,
 loopback transport checks and live deployment checks establish different

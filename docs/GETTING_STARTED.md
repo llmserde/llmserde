@@ -40,22 +40,25 @@ Choose just one path: [Rust](#rust-deserialize-and-inspect),
 Provider conversion, model transport and schema utilities are optional; none is
 needed for these parsing examples.
 
-**The source is public. Packages for 0.1.0 are unpublished.** Use the
-[source setup](CONTRIBUTING-SETUP.md) and matching source-built artifacts.
-The registry commands below apply after publication is verified.
-For Python and Node, read `release/manifest.json` in the bindings checkout you
-are building. Its `siblings.llmserde.sha` identifies the exact core revision. Cloning default branches is workspace
-setup, not evidence that those heads are the graph an artifact was built from.
-Registry verification is recorded in [LAUNCH.md](LAUNCH.md).
+**The Rust libraries are on crates.io at version 0.1.0.** Start with
+[`llmserde-typed`](https://crates.io/crates/llmserde-typed/0.1.0) for the example
+below or [`llmserde`](https://crates.io/crates/llmserde/0.1.0) for the parser API.
+Use Rust 1.88 or newer. A Cargo project can use either directly.
 
-The current contract is `acceptance-report/0.1`. Every crate, the Python package
-and the npm package are version 0.1.0; report 0.1 and corpus v1 are independent
-axes. The [verification record](ACCEPTANCE-VERIFICATION.md) lists the checks the
-source passes and the platform they were run on.
+**PyPI and npm publication is pending.** For the Python and Node examples,
+start from the [sibling source checkouts](CONTRIBUTING-SETUP.md). For matching
+bindings inputs, use the revisions in
+[`llmserde-bindings/release/manifest.json`](https://github.com/llmserde/llmserde-bindings/blob/main/release/manifest.json).
+The shell commands below start in the directory containing those checkouts.
+
+The [release record](LAUNCH.md) tracks package availability and installation
+checks. The report contract `acceptance-report/0.1` and provider corpus format
+`v1` have their own versions. The [verification record](ACCEPTANCE-VERIFICATION.md)
+identifies the platforms and revisions used for source tests.
 
 ## Rust: deserialize and inspect
 
-After [package publication is verified](#install), create a minimal consumer:
+Create a new Cargo project with the [published typed library](#install).
 
 ```bash
 cargo new llmserde-example
@@ -115,17 +118,21 @@ It is a focused reference, not a complete API inventory.
 
 ## Python: compose a runtime decoder
 
-After [package publication is verified](#install), in a fresh directory:
+From the [source checkouts](#install), build a local wheel in a fresh POSIX
+virtual environment with Python 3.10 or newer.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install llmserde==0.1.0
+python -m pip install 'maturin==1.15.0'
+cd llmserde-bindings/python
+maturin build --release --locked --out "$VIRTUAL_ENV/wheels"
+python -m pip install --no-index "$VIRTUAL_ENV"/wheels/llmserde-0.1.0-*.whl
 ```
 
-Save as `example.py` and run `python example.py` (the activation command above
-is for a POSIX shell). Before publication, install the matching source-built
-wheel into this environment instead.
+Save as `example.py` and run `python example.py`. Use the registry command
+`python -m pip install llmserde==0.1.0` only after the [release record](LAUNCH.md)
+confirms PyPI availability.
 
 ```python
 from dataclasses import dataclass
@@ -173,20 +180,22 @@ arbitrary Python objects are not automatically JSON envelopes.
 
 ## TypeScript: infer from runtime validation
 
-After [package publication is verified](#install), in a fresh directory:
+With Node 24, build the local addon from the [source checkouts](#install).
 
 ```bash
-npm init -y
-npm install --save-exact llmserde@0.1.0
+cd llmserde-bindings/node
+node ../scripts/node-tools.mjs install
+node ../scripts/node-tools.mjs napi build --platform --release
 ```
 
-Save as `example.mts` and run `node example.mts` with Node 24. This uses Node's
-type stripping, not static type checking; the callback supplies the runtime
-check. Before publication, install the matching source-built npm artifacts
-from the [contributor setup](CONTRIBUTING-SETUP.md) instead.
+Save `example.mts` alongside `report.js` and run `node example.mts`. Node strips
+the type annotations. The callback checks the value at runtime.
+Once the [release record](LAUNCH.md) confirms npm availability for your platform,
+the registry equivalent is `npm install --save-exact llmserde@0.1.0` with the
+import path `llmserde/report.js`.
 
 ```typescript
-import { parseWithReport } from 'llmserde/report.js'
+import { parseWithReport } from './report.js'
 
 type ForecastArgs = { location: string; days: number }
 
@@ -324,14 +333,17 @@ multiple candidates, duplicate keys, and unsafe integers before conversion. See 
 
 ## Inspect a CLI result
 
-After [package publication is verified](#install), install only the CLI:
+Install [llmserde-cli 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0)
+from crates.io. The lockfile pins the dependencies used for the release.
 
 ```bash
-cargo install llmserde-cli@0.1.0 --locked
+cargo install --locked llmserde-cli --version 0.1.0
 ```
 
-These commands assume the source-built CLI binary is installed on your PATH.
-They do not imply that a public registry package is available.
+For a local build from [sibling checkouts](CONTRIBUTING-SETUP.md), run
+`cargo install --locked --path llmserde-cli` from their parent directory.
+
+With Cargo's binary directory on your `PATH`, try a trailing comma.
 
 ```bash
 printf '%s' '{"ok": true,}' | llmserde-cli sanitize --report

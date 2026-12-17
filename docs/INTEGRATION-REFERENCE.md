@@ -13,23 +13,24 @@ API docs alone. For a walkthrough with more prose, start at
 
 ## Crates
 
-| Crate | Version | Path declaration (source checkout) | Registry declaration (post-publish) |
+| Crate | Version | Path declaration (source checkout) | crates.io declaration (exact version) |
 |---|---|---|---|
-| `llmserde` | 0.1.0 | `llmserde = { path = "../llmserde", default-features = false }` | `llmserde = "0.1.0"` |
-| `llmserde-typed` | 0.1.0 | `llmserde-typed = { path = "../llmserde-typed" }` | `llmserde-typed = "0.1.0"` |
-| `llmserde-jsonschema` | 0.1.0 | `llmserde-jsonschema = { path = "../llmserde-jsonschema" }` | `llmserde-jsonschema = "0.1.0"` |
-| `llmserde-providers` | 0.1.0 | `llmserde-providers = { path = "../llmserde-providers", default-features = false, features = ["openai"] }` | `llmserde-providers = { version = "0.1.0", features = ["openai"] }` |
+| `llmserde` | 0.1.0 | `llmserde = { path = "../llmserde", default-features = false }` | `llmserde = { version = "=0.1.0", default-features = false }` |
+| `llmserde-typed` | 0.1.0 | `llmserde-typed = { path = "../llmserde-typed" }` | `llmserde-typed = "=0.1.0"` |
+| `llmserde-jsonschema` | 0.1.0 | `llmserde-jsonschema = { path = "../llmserde-jsonschema" }` | `llmserde-jsonschema = "=0.1.0"` |
+| `llmserde-providers` | 0.1.0 | `llmserde-providers = { path = "../llmserde-providers", default-features = false, features = ["openai"] }` | `llmserde-providers = { version = "=0.1.0", default-features = false, features = ["openai"] }` |
+| `llmserde-client` | 0.1.0 | `llmserde-client = { path = "../llmserde-client", default-features = false, features = ["openai"] }` | `llmserde-client = { version = "=0.1.0", default-features = false, features = ["openai"] }` |
 
-Registry installation is a 0.1.0 release gate; see
-[`GETTING_STARTED.md`](GETTING_STARTED.md#install). All four
-crates above are siblings in the same frozen family, not one workspace: pin
-each to the same `0.1.0` release rather than mixing arbitrary revisions.
+All five Rust libraries are on crates.io. Choose only the crates your application
+uses. The [quickstart](GETTING_STARTED.md#install) uses `llmserde-typed` with Serde.
 
 `llmserde-typed` is the smallest typed entry point (`from_llm_with_report`,
 `FromLlm`); reach for `llmserde` directly for lower-level extraction, SSE, and
 the `ParseConfig`/`Acceptance`/`ParseRejection` types both re-export.
 
 ## Python and Node entry points
+
+PyPI and npm publication is pending. See the [source build instructions](GETTING_STARTED.md#install).
 
 The bindings expose parsing and runtime decoders, not the Rust provider codecs
 or HTTP client. Their entry points serve different needs:

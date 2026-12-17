@@ -1,6 +1,8 @@
 # Contributor source setup
 
-Use these sibling checkouts to build the public source while packages are unpublished.
+Use sibling checkouts to develop across repositories or build the CLI and
+language bindings from source. For the Rust libraries, you can also
+[install from crates.io](GETTING_STARTED.md#install).
 
 ## Build the family
 

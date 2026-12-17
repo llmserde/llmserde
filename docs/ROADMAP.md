@@ -1,8 +1,8 @@
 # Delivery milestones and integration priorities
 
-This is the maintained implementation list; the
-[support policy](SUPPORT.md) defines evidence and promotion rules. The 0.1.0 source is public.
-Package publication is pending. The order below guides work on integrations
+The [support policy](SUPPORT.md) defines evidence and promotion rules.
+The [Rust libraries](GETTING_STARTED.md#install) are on crates.io at version 0.1.0.
+PyPI and npm publication is pending. The order below guides work on integrations
 and leaves room for changes based on deployment evidence.
 
 The product remains independently usable: offline parsing first, local inference

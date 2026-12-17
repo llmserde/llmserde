@@ -44,12 +44,10 @@ suites answer different questions, and their counts are not combined.
 
 The October Qwen deployments and November AirLLM capture describe local
 inference on the identified machines and model configurations. The provider
-corpus and SDK bridge replay fixtures. Public registry installation has its
-own release gate.
-Hosted artifact smoke tests cover their runner architectures, not every
-cross-compiled target. Live deployment verification and
-registry installation remain planned release checks; see
-[LAUNCH.md](LAUNCH.md).
+corpus and SDK bridge replay fixtures. Hosted artifact smoke tests cover
+the architectures of their runners. The [release record](LAUNCH.md) separates
+availability of the Rust libraries on crates.io from fresh installation checks
+and live provider tests.
 
 ## What the release has no evidence for
 
@@ -59,9 +57,9 @@ These are stated so they are not mistaken for the rows above:
   checks do not transfer to other models, versions or hosted endpoints. Corpus
   fixtures remain recorded or synthetic payloads, not fresh model calls. A
   provider accepting a field is not evidence that it enforces its meaning.
-- **Public registry installation and native execution on every target.** Local
-  Linux checks and the hosted packaging rehearsal install built artifacts, not
-  published packages. Cross-compiled targets without a matching smoke host
+- **Native execution on every target.** Local Linux checks and the hosted
+  packaging rehearsal described here installed locally built artifacts.
+  Cross-compiled targets without a matching smoke host
   remain build-only evidence.
 - **Preservation through an opaque conversion.** It stays reported as unknown
   rather than asserted.

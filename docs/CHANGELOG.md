@@ -5,12 +5,13 @@ All notable changes to the `llmserde` ecosystem are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.1.0 — unreleased
+## 0.1.0
 
-The `0.1.0` release plan covers six crates.io packages (`llmserde-jsonschema`,
-`llmserde-providers`, `llmserde`, `llmserde-typed`, `llmserde-client` and
-`llmserde-cli`). The bindings repository builds the Python distribution
-`llmserde` and the root npm package `llmserde` with eight platform packages.
+Five Rust libraries are on crates.io at `0.1.0` (`llmserde-jsonschema`,
+`llmserde-providers`, `llmserde`, `llmserde-typed` and `llmserde-client`).
+The [CLI](https://crates.io/crates/llmserde-cli/0.1.0) is also published. See [installation and usage](GETTING_STARTED.md#inspect-a-cli-result).
+Publication is pending for the Python distribution `llmserde` on PyPI and
+the root package `llmserde` and its eight platform packages on npm.
 The acceptance report (`acceptance-report/0.1`) and the provider corpus format
 (`v1`) have independent versions. The family MSRV is Rust 1.88.
 

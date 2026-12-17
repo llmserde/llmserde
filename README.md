@@ -2,9 +2,10 @@
 
 **Turn LLM output into typed values with inspectable acceptance evidence.**
 
-> **Version 0.1.0.** Check [package availability](https://llmserde.org/launch.html)
-> for crates.io, PyPI and npm. The [quickstarts](https://llmserde.org/getting-started.html)
-> cover Rust, Python and TypeScript, including source builds. Read
+> **Rust libraries 0.1.0 are on [crates.io](https://crates.io/crates/llmserde/0.1.0).**
+> Run `cargo add 'llmserde@=0.1.0'` in a Rust project to add the parser.
+> PyPI and npm publication is pending. See the [quickstarts](https://llmserde.org/getting-started.html)
+> for Rust and source builds of the bindings. Check [package availability](https://llmserde.org/launch.html),
 > [what a returned value guarantees](https://llmserde.org/rfcs/0004-acceptance-report.html)
 > and the [verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md).
 
@@ -193,8 +194,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
 
-Check [crates.io](https://crates.io/crates/llmserde) for the pinned version
-or use the [source setup](#working-on-the-family-locally).
+This manifest uses the published parser and Serde's derive macros. For
+development across repositories, see the [source setup](#working-on-the-family-locally).
 
 Alternative dependency selection: OpenAI conversion.
 
