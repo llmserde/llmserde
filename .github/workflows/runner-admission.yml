@@ -1,0 +1,19 @@
+name: Runner admission probe
+
+# Manual only. Run once after the owner resolves the billing/admission issue.
+# This is not CI, a package test, or evidence accepted by release-guards.py.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm a runner executed a substantive shell step
+        shell: bash
+        run: |
+          printf 'Runner assigned and shell executed. This is not release verification.\n'
+          uname -s

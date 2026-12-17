@@ -1,0 +1,5 @@
+{
+  // line comment
+  "key": "value", /* block comment */
+  "arr": [1, 2, 3,]
+}

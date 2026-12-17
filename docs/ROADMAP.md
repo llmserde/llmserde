@@ -1,9 +1,9 @@
 # Delivery milestones and integration priorities
 
 This is the maintained implementation list; the
-[support policy](SUPPORT.md) defines evidence and promotion rules. 0.1.0 is in
-release preparation; October 1, 2026 was the planned date, not a publication
-record. Integration order is not a promise to ship every integration at launch.
+[support policy](SUPPORT.md) defines evidence and promotion rules. The 0.1.0 source is public.
+Package publication is pending. The order below guides work on integrations
+and leaves room for changes based on deployment evidence.
 
 The product remains independently usable: offline parsing first, local inference
 second, and the caller's hosted provider third. No proprietary runtime, project
@@ -85,7 +85,7 @@ live-test evidence or a permanent endorsement of every current model.
 
 ### Uncommitted community extension lane
 
-These do not expand the October 1 release commitment. No owner,
+These targets remain outside the initial release scope. No owner,
 implementation or live/local result is claimed. Revalidate the primary contracts
 when a contributor proposes a concrete journey; reuse existing codecs first.
 They follow the existing local journey and Qwen/Kimi priorities.

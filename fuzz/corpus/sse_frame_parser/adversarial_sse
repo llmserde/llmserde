@@ -1,0 +1,9 @@
+:comment
+event: message
+data: {"test":true}
+id: 42
+retry: 1000
+
+data:no-space
+data:
+data: [DONE]

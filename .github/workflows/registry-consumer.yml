@@ -1,0 +1,62 @@
+name: Registry consumer
+
+# Proves the published crates work when resolved from crates.io rather than
+# from sibling path dependencies. CI otherwise only ever exercises the local
+# layout, so a packaging mistake — a missing file, a path dependency that never
+# became a version requirement — would not surface until a user hit it.
+
+on:
+  schedule:
+    # Weekly, and after each release.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build-from-registry:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features:
+          - ""
+          - "openai"
+          - "all-providers"
+          - "all-providers,schema,json5"
+    steps:
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: stable
+      - name: Build a consumer against the published crate
+        run: |
+          set -euo pipefail
+          cargo new --lib consumer
+          cd consumer
+          if [ -n "${{ matrix.features }}" ]; then
+            cargo add llmserde --features "${{ matrix.features }}"
+          else
+            cargo add llmserde --no-default-features
+          fi
+          cat > src/lib.rs <<'RUST'
+          //! Exercises the public surface a real dependant would use.
+          pub fn round_trip(raw: &str) -> Option<serde_json::Value> {
+              llmserde::parse_llm_json(raw).ok()
+          }
+
+          #[test]
+          fn parses_fenced_json_from_the_registry_build() {
+              let value = round_trip("```json\n{\"ok\":true}\n```").expect("parses");
+              assert_eq!(value["ok"], true);
+          }
+
+          #[test]
+          fn rejects_prose() {
+              assert!(round_trip("not json at all").is_none());
+          }
+          RUST
+          cargo add serde_json
+          cargo test

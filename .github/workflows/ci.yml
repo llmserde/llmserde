@@ -1,0 +1,244 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+# CI checks out and verifies the immutable siblings in release/manifest.json.
+
+# The llmserde family is one crate per repository, wired together with sibling
+# `path` dependencies. Every job therefore checks this repo out into a named
+# directory and clones the siblings alongside it, so `../llmserde-providers`
+# resolves exactly as it does in a local development layout.
+# Public sibling checkouts use the read-only job token and immutable refs.
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        features:
+          - ""
+          - "all-providers"
+          - "all-providers,json5"
+          - "all-providers,json5,schema"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: llmserde
+      - name: Validate frozen CI inputs
+        id: plan
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-providers
+          path: llmserde-providers
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-providers'] }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-jsonschema
+          path: llmserde-jsonschema
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-jsonschema'] }}
+      - name: Verify checked out sibling identities
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py --check-siblings
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
+        with:
+          workspaces: llmserde
+      - name: Test
+        working-directory: llmserde
+        run: |
+          if [ -n "${{ matrix.features }}" ]; then
+            cargo test --locked --features "${{ matrix.features }}"
+          else
+            cargo test --locked
+          fi
+      - name: Downstream numeric feature policy
+        if: matrix.features == ''
+        working-directory: llmserde
+        run: python3 scripts/verify-numeric-features.py --target-dir target/numeric-consumers
+      - name: Verify provider board against the frozen sibling
+        if: matrix.features == ''
+        working-directory: llmserde
+        run: python3 scripts/sync-provider-board.py
+      - name: Isolated core feature consumers
+        if: matrix.features == ''
+        working-directory: llmserde
+        run: python3 scripts/verify-feature-consumers.py --out "$RUNNER_TEMP/core-feature-consumers"
+      - name: Clippy
+        working-directory: llmserde
+        run: |
+          if [ -n "${{ matrix.features }}" ]; then
+            cargo clippy --locked --features "${{ matrix.features }}" --all-targets -- -D warnings
+          else
+            cargo clippy --locked --all-targets -- -D warnings
+          fi
+      - name: Doc
+        working-directory: llmserde
+        run: |
+          if [ -n "${{ matrix.features }}" ]; then
+            cargo doc --locked --no-deps --features "${{ matrix.features }}"
+          else
+            cargo doc --locked --no-deps
+          fi
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: llmserde
+      - name: Validate frozen CI inputs
+        id: plan
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-providers
+          path: llmserde-providers
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-providers'] }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-jsonschema
+          path: llmserde-jsonschema
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-jsonschema'] }}
+      - name: Verify checked out sibling identities
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py --check-siblings
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: "1.88"
+      # MSRV is a promise to consumers, who resolve only normal dependencies.
+      # Dev-dependencies deliberately do not constrain it, so this gate builds
+      # rather than tests.
+      - name: Build on MSRV
+        working-directory: llmserde
+        run: cargo build --locked --all-features
+
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: llmserde
+      - name: Validate frozen CI inputs
+        id: plan
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-providers
+          path: llmserde-providers
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-providers'] }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-jsonschema
+          path: llmserde-jsonschema
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-jsonschema'] }}
+      - name: Verify checked out sibling identities
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py --check-siblings
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: nightly-2026-09-06
+      - run: cargo install cargo-fuzz --version 0.13.2 --locked
+      - name: Fuzz each target briefly
+        working-directory: llmserde
+        run: |
+          for target in sanitize extractor normalizer sse_frame_parser; do
+            cargo fuzz run "$target" -- -max_total_time=30
+          done
+      # A crash that is not captured as a regression vector will be
+      # rediscovered. Fail the job rather than let one be lost.
+      - name: Every crash must be promoted to a corpus vector
+        if: always()
+        working-directory: llmserde
+        run: python3 scripts/promote-fuzz-crashes.py --check
+      - name: Upload reproducers
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fuzz-artifacts
+          path: llmserde/fuzz/artifacts
+          if-no-files-found: ignore
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      # cargo-deny resolves the dependency graph, so the sibling path
+      # dependencies must be present exactly as they are for the other jobs.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          path: llmserde
+      - name: Validate frozen CI inputs
+        id: plan
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-providers
+          path: llmserde-providers
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-providers'] }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          repository: llmserde/llmserde-jsonschema
+          path: llmserde-jsonschema
+          ref: ${{ fromJSON(steps.plan.outputs.refs)['llmserde-jsonschema'] }}
+      - name: Verify checked out sibling identities
+        working-directory: llmserde
+        run: python3 scripts/ci-siblings.py --check-siblings
+      - uses: dtolnay/rust-toolchain@d1031067263f94b142dd6c0ce24c5eb9d02d52a0
+        with:
+          toolchain: stable
+      # Advisories, licence policy, and source policy. The family takes no
+      # copyleft dependency, which is part of what makes it safe to embed, so
+      # the licence allowlist is enforced rather than assumed.
+      - name: cargo-deny
+        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
+        with:
+          # `--all-features` is a global flag on `cargo deny`, so it belongs in
+          # `command`, not `arguments`. Passing it after the subcommand fails
+          # with "unexpected argument".
+          command: --all-features check
+          arguments: ""
+          manifest-path: llmserde/Cargo.toml
+
+  workflows:
+    name: Workflow files lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # A workflow GitHub cannot parse is not a failing run -- it is declined,
+      # so every gate inside it silently stops existing. Loading the YAML is
+      # not enough to catch that: `${{ vars.SIBLING_REF || \'main\' }}` is a
+      # well-formed YAML document and a malformed GitHub expression, and it
+      # disabled CI across five of these repositories with nothing reporting
+      # it. actionlint checks the expression grammar and the `run:` scripts.
+      #
+      # `workflow-lint.yml` runs the same script from a separate file, so
+      # breaking either one leaves the other watching.
+      - run: .github/lint-workflows.sh
+      - name: Release plan validator regressions
+        run: python3 scripts/test_release.py
