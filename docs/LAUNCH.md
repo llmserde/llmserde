@@ -1,7 +1,8 @@
 # Launch readiness
 
 **The five Rust libraries and CLI are on crates.io at 0.1.0.** [Try the Rust quickstart](GETTING_STARTED.md)
-or use the [source setup](CONTRIBUTING-SETUP.md). Python wheels and npm packages have separate
+or use the [source setup](CONTRIBUTING-SETUP.md). The [signed APT archive](https://llmserde.org/apt/)
+serves the CLI for amd64 Debian and Ubuntu. Python wheels and npm packages have separate
 publication checks. An install test does not certify a
 live provider deployment.
 
@@ -98,14 +99,14 @@ that guard to change the order.
 |---|---|---|---|
 | 1.1 | Rust fmt, tests, strict Clippy, docs and MSRV 1.88 | Public source CI passed. The six locked archives reproduced byte for byte and passed 969 tests, with two ignored documentation examples. The 1.88 checks passed. | Repeat on changed release inputs. |
 | 1.2 | Hosted CI on each source revision | PASS for all seven inputs linked below. | Follow release verification separately. |
-| 1.3 | Bindings suites, recipes and packaging rehearsal | The preliminary GitHub build produced eight Node targets and five wheels. Linux installed the archives and matched all 18 envelopes in each language. | Complete the current hosted matrix, then check registry installs. |
+| 1.3 | Bindings suites, recipes and packaging rehearsal | The GitHub rehearsal passed all 22 jobs. It built eight Node targets and five wheels. Installed archives passed the 18-envelope check on Linux x64, Windows x64 and macOS arm64 with Node 24 and Python 3.10 and 3.13. | Check registry installs separately. |
 | 1.4 | Review vendor drift and regenerate the corpus | PASS on 17 December 2026. The [contract check](https://github.com/llmserde/llmserde-providers/blob/main/scripts/check-vendor-contracts.py) reported no differences in its tracked fields or SDK declarations. The [generated corpus](https://github.com/llmserde/llmserde-conformance/blob/973514886744298d9b6a9f57c8152db7556fb53b/SOURCE.json) identifies the release source. | Check deployment behavior separately. |
-| 1.5 | Confirm account access for each registry | Rust owner publishing confirmed. The npm account is configured. | Verify PyPI trusted publishing before uploading wheels. |
+| 1.5 | Confirm account access for each registry | Rust owner publishing confirmed. The npm upload requires owner approval. | Verify PyPI trusted publishing before uploading wheels. |
 | 1.6 | Downstream manifests select the reviewed upstream commits | The release manifests pin CLI and bindings to the launch core. | Reconcile manifests and qualify again if the release graph changes. |
 
 ## Package verification for 0.1.0
 
-The table links the GitHub CI run for each release input. All six Rust registry downloads matched the archive digests recorded before upload. The release tag workflows failed when Cargo interpreted a nested extraction directory as part of the checkout workspace. We preserved the tags and moved the verification of published bytes to an isolated directory.
+The table links the GitHub CI run for each release input. All six Rust registry downloads matched the archive digests recorded before upload. The Rust release tag workflows failed when Cargo interpreted a nested extraction directory as part of the checkout workspace. We preserved the tags and moved the verification of published bytes to an isolated directory.
 
 | Package | Source CI | Registry |
 |---|---|---|
@@ -115,7 +116,7 @@ The table links the GitHub CI run for each release input. All six Rust registry 
 | llmserde-typed | [3ba99f6](https://github.com/llmserde/llmserde-typed/actions/runs/50177011113) | [crates.io 0.1.0](https://crates.io/crates/llmserde-typed/0.1.0) |
 | llmserde-client | [8b93612](https://github.com/llmserde/llmserde-client/actions/runs/50177014707) | [crates.io 0.1.0](https://crates.io/crates/llmserde-client/0.1.0) |
 | llmserde-cli | [69ae540](https://github.com/llmserde/llmserde-cli/actions/runs/50177020262) | [crates.io 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0) |
-| llmserde-bindings | [68cdce6](https://github.com/llmserde/llmserde-bindings/actions/runs/50177561314) | Pending |
+| llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | PyPI and npm pending |
 
 The provider reference decoder reported **27 pass and
 3 unsupported** across its 30 fixtures. The separate nine-case MCP boundary
@@ -138,14 +139,14 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 |---|---|---|
 | 3.1 | Check registry state before publication | All sixteen names returned 404 before initial publication, with working controls. Check each name again before upload. |
 | 3.2 | First publication of new names | The owner publishes Rust packages after checking the archives. The tag workflows for 0.1.0 verify existing bytes and never re-upload them. |
-| 3.3 | Publish in dependency order | All six Rust crates are published and tagged. Python and Node.js are pending. |
+| 3.3 | Publish in dependency order | All six Rust crates and the amd64 Debian package are published. Python and Node.js are pending. |
 | 3.4 | Conformance distribution | The [mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) matches the unpacked corpus. Two local builds produced SHA-256 `783254c6e3489c4a864ec6da51318795725d445ed48a9b7efad5b95b7cf79605`. The downloaded release archive matched the [tagged mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) after extraction. |
 
 ### Phase 4 — anonymous verification
 
 | Gate | Requirement | Status |
 |---|---|---|
-| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. Python and Node.js registry installs are pending. |
+| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. APT authenticated the signed index and downloaded 0.1.0-1. Both APT and aptitude resolved the package by name. Python and Node.js registry installs are pending. |
 | 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/8b12a9cb68f67186fa4d080ced3327d2dcdc895b). All 29 pages matched the export. We checked internal links and 135 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
 | 4.3 | Confirm general and confidential mail delivery and check the advisory route from outside the organization | The owner confirms that `hello@llmserde.org` and `security@llmserde.org` are active. An external advisory test remains unverified. |
 | 4.4 | Opt-in live request and stream per priority surface, with date, model, protocol and sanitized provenance | NOT_RUN |

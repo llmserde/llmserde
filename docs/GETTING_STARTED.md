@@ -333,7 +333,14 @@ multiple candidates, duplicate keys, and unsafe integers before conversion. See 
 
 ## Inspect a CLI result
 
-Install [llmserde-cli 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0)
+On Debian or Ubuntu **amd64** with glibc 2.34 or newer, follow the
+[signed APT repository instructions](https://llmserde.org/apt/) to verify
+the archive key and add its source. Then install the package with
+`sudo apt install llmserde-cli` or `sudo aptitude install llmserde-cli`.
+The [CLI release guide](https://github.com/llmserde/llmserde-cli/blob/80ab6124ccfb808c340e41e7a02a631a286faf28/APT.md)
+also covers the standalone .deb download and SHA-256 verification.
+
+With Rust and Cargo, install [llmserde-cli 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0)
 from crates.io. The lockfile pins the dependencies used for the release.
 
 ```bash
