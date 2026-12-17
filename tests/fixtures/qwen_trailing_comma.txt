@@ -1,0 +1,8 @@
+Sure, here's the payload:
+
+```json
+{
+  "tool": "read_file",
+  "args": ["config.toml",], // trailing
+}
+```

@@ -1,0 +1,121 @@
+[workspace]
+members = ["."]
+exclude = ["fuzz"]
+resolver = "2"
+
+[package]
+name = "llmserde"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Parse LLM output into Serde types with explicit acceptance evidence"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/llmserde/llmserde"
+documentation = "https://docs.rs/llmserde"
+readme = "README.md"
+keywords = ["llm", "serde", "json", "sanitize", "extraction"]
+categories = ["encoding", "parser-implementations"]
+exclude = ["/.github", "/schemas", "/AUDIT.md"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+# Empty by default. The architecture says sanitizer users should not pay for
+# provider code, and shipping a provider in `default` contradicted that: every
+# dependent compiled llmserde-providers whether or not it touched a provider.
+default = []
+json5 = ["dep:json5"]
+# Log raw and normalized model output at TRACE. Off by default: those payloads
+# routinely contain user data, credentials and PII, and a crate cannot know
+# whether its host's TRACE logs are safe to write them to.
+trace-payloads = []
+openai = ["dep:llmserde-providers", "llmserde-providers/openai"]
+anthropic = ["dep:llmserde-providers", "llmserde-providers/anthropic"]
+google = ["dep:llmserde-providers", "llmserde-providers/google"]
+mistral = ["dep:llmserde-providers", "llmserde-providers/mistral"]
+ollama = ["dep:llmserde-providers", "llmserde-providers/ollama"]
+all-providers = ["openai", "anthropic", "google", "mistral", "ollama"]
+schema = ["dep:llmserde-providers", "llmserde-providers/schema"]
+
+[dependencies]
+memchr = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+thiserror = "2"
+tracing = "0.1"
+json5 = { version = "1", optional = true }
+llmserde-providers = { path = "../llmserde-providers", version = "=0.1.0", optional = true, default-features = false }
+
+[dev-dependencies]
+criterion = "0.8"
+jsonschema = { version = "0.49", default-features = false }
+pretty_assertions = "1"
+schemars = "1"
+serde_json = "1"
+ureq = { version = "2", features = ["json"] }
+llmserde-providers = { path = "../llmserde-providers", features = ["all-providers", "schema"] }
+
+# Examples are gated on the provider features they use, so that
+# `cargo test --no-default-features --all-targets` builds cleanly.
+
+[[example]]
+name = "cohere_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "deepseek_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "end_to_end_roundtrip"
+required-features = ["openai"]
+
+[[example]]
+name = "groq_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "openrouter_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "stream_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "together_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "vllm_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "xai_openai_compatible"
+required-features = ["openai"]
+
+[[example]]
+name = "llama_cpp_compat"
+required-features = ["openai"]
+
+[[example]]
+name = "stream_anthropic"
+required-features = ["anthropic"]
+
+[[example]]
+name = "stream_google"
+required-features = ["google"]
+
+[[example]]
+name = "qwen3_schemas"
+required-features = ["ollama", "schema"]
+
+[[bench]]
+name = "core_benchmarks"
+harness = false
+
+[[bench]]
+name = "live_stress"
+harness = false

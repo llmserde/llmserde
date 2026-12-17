@@ -1,0 +1,7 @@
+Here is nested fenced content:
+
+````json
+```json
+{"a": 1}
+```
+````

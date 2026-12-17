@@ -1,0 +1,1167 @@
+{
+  "clean": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          7
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "value": {
+      "a": 1
+    }
+  },
+  "normalized": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "failed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          7,
+          15
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              7,
+              15
+            ]
+          },
+          {
+            "code": "syntax_normalization",
+            "input_span": [
+              7,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": 1
+    }
+  },
+  "fenced": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": true,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          8,
+          15
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              8,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": 1
+    }
+  },
+  "incomplete": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "unknown",
+        "original_syntax": "unknown",
+        "parser_route": "unknown",
+        "schema": "not_run",
+        "value_policy": "not_run"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "unknown",
+        "input_span": null,
+        "candidate_ordinal": null,
+        "attempt_ordinal": null,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "unknown",
+        "operations": null
+      }
+    },
+    "error": {
+      "code": "extraction_failed",
+      "stage": "extraction",
+      "input_span": null,
+      "path": null
+    }
+  },
+  "repair": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "failed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "recovered",
+      "outcome": {
+        "was_repaired": true,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": "unclosed_string"
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": true,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          7
+        ],
+        "candidate_ordinal": null,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "truncation_repair",
+            "input_span": [
+              0,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": "x"
+    }
+  },
+  "salvage": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "recovered",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": true,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": "unclosed_delimiters"
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": true,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          8,
+          13
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              8,
+              13
+            ]
+          },
+          {
+            "code": "nested_salvage",
+            "input_span": [
+              8,
+              13
+            ]
+          }
+        ]
+      }
+    },
+    "value": [
+      1,
+      2
+    ]
+  },
+  "no_fusion": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "failed",
+        "original_syntax": "failed",
+        "parser_route": "unknown",
+        "schema": "not_run",
+        "value_policy": "not_run"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          9
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "syntax_normalization",
+            "input_span": [
+              0,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    "error": {
+      "code": "parse_failed",
+      "stage": "syntax",
+      "input_span": [
+        0,
+        9
+      ],
+      "path": null
+    }
+  },
+  "competing_actions": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "unknown",
+        "original_syntax": "unknown",
+        "parser_route": "unknown",
+        "schema": "not_run",
+        "value_policy": "not_run"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "unknown",
+        "input_span": null,
+        "candidate_ordinal": null,
+        "attempt_ordinal": null,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "unknown",
+        "operations": null
+      }
+    },
+    "error": {
+      "code": "ambiguous_candidates",
+      "stage": "selection",
+      "input_span": null,
+      "path": null
+    }
+  },
+  "duplicate_identity": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "failed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          29
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "error": {
+      "code": "duplicate_key",
+      "stage": "value_policy",
+      "input_span": [
+        0,
+        29
+      ],
+      "path": null
+    }
+  },
+  "escaped_duplicate": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "failed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          34
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "error": {
+      "code": "duplicate_key",
+      "stage": "value_policy",
+      "input_span": [
+        0,
+        34
+      ],
+      "path": null
+    }
+  },
+  "unsafe_integer": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "failed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          16
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "error": {
+      "code": "unsafe_integer",
+      "stage": "value_policy",
+      "input_span": [
+        0,
+        16
+      ],
+      "path": null
+    }
+  },
+  "unsafe_exponent": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "failed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          20
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "error": {
+      "code": "unsafe_integer",
+      "stage": "value_policy",
+      "input_span": [
+        0,
+        20
+      ],
+      "path": null
+    }
+  },
+  "unicode_wrapper": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          3,
+          10
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              3,
+              10
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": 1
+    }
+  },
+  "safe_boundary_decimal": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          18
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "value": 9007199254740991.0
+  },
+  "depth_limit": {
+    "status": "rejected",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "not_run",
+        "effective_syntax": "unknown",
+        "original_syntax": "unknown",
+        "parser_route": "unknown",
+        "schema": "not_run",
+        "value_policy": "not_run"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "rejected",
+      "outcome": null,
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "unknown",
+        "input_span": null,
+        "candidate_ordinal": null,
+        "attempt_ordinal": null,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "unknown",
+        "operations": null
+      }
+    },
+    "error": {
+      "code": "nesting_too_deep",
+      "stage": "limit",
+      "input_span": null,
+      "path": null
+    }
+  },
+  "select_first": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "first",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          7
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              0,
+              7
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": 1
+    }
+  },
+  "select_last": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 1,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "last",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          8,
+          15
+        ],
+        "candidate_ordinal": 1,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": [
+          {
+            "code": "extract_candidate",
+            "input_span": [
+              8,
+              15
+            ]
+          }
+        ]
+      }
+    },
+    "value": {
+      "a": 2
+    }
+  },
+  "representations": {
+    "status": "accepted",
+    "report": {
+      "checks": {
+        "application_rules": "not_run",
+        "application_type": "not_run",
+        "deserialization": "passed",
+        "effective_syntax": "passed",
+        "original_syntax": "passed",
+        "parser_route": "serde_json",
+        "schema": "not_run",
+        "value_policy": "passed"
+      },
+      "contract_version": "acceptance-report/0.1",
+      "disposition": "accepted",
+      "outcome": {
+        "was_repaired": false,
+        "was_salvaged": false,
+        "was_extracted": false,
+        "candidate_index": 0,
+        "incomplete_reason": null
+      },
+      "policy": {
+        "candidate_selection": "reject_ambiguous",
+        "json5_fallback": false,
+        "max_json_bytes": 1048576,
+        "max_nesting_depth": 512,
+        "max_raw_input_bytes": 2097152,
+        "profile": "normalized",
+        "repair_truncated": false,
+        "salvage_nested": false,
+        "duplicate_keys": "reject",
+        "numbers": "safe_integers_binary64_fractions"
+      },
+      "preservation": {
+        "losses": null,
+        "scope": null,
+        "status": "unknown"
+      },
+      "provider": {
+        "status": "unavailable"
+      },
+      "selection": {
+        "coverage": "observed",
+        "input_span": [
+          0,
+          63
+        ],
+        "candidate_ordinal": 0,
+        "attempt_ordinal": 0,
+        "attempts": null
+      },
+      "transformations": {
+        "coverage": "observed_pipeline",
+        "operations": []
+      }
+    },
+    "value": {
+      "present": null,
+      "items": [
+        true,
+        false,
+        0,
+        "é",
+        "😀"
+      ],
+      "object": {}
+    }
+  }
+}

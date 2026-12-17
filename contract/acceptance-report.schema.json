@@ -1,0 +1,637 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Acceptance envelope 0.1 (llmserde 0.1.0)",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "accepted"
+        },
+        "value": true,
+        "report": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/report"
+            },
+            {
+              "properties": {
+                "disposition": {
+                  "enum": [
+                    "accepted",
+                    "recovered"
+                  ]
+                },
+                "outcome": {
+                  "type": "object"
+                },
+                "checks": {
+                  "properties": {
+                    "effective_syntax": {
+                      "const": "passed"
+                    },
+                    "deserialization": {
+                      "const": "passed"
+                    },
+                    "value_policy": {
+                      "const": "passed"
+                    },
+                    "schema": {
+                      "not": {
+                        "const": "failed"
+                      }
+                    },
+                    "application_type": {
+                      "not": {
+                        "const": "failed"
+                      }
+                    },
+                    "application_rules": {
+                      "not": {
+                        "const": "failed"
+                      }
+                    }
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "disposition": {
+                        "const": "recovered"
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "outcome": {
+                        "anyOf": [
+                          {
+                            "properties": {
+                              "was_repaired": {
+                                "const": true
+                              }
+                            }
+                          },
+                          {
+                            "properties": {
+                              "was_salvaged": {
+                                "const": true
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "outcome": {
+                        "properties": {
+                          "was_repaired": {
+                            "const": false
+                          },
+                          "was_salvaged": {
+                            "const": false
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "value",
+        "report"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "rejected"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            },
+            "input_span": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "path": {
+              "type": "null"
+            },
+            "upstream_disposition": {
+              "enum": [
+                "accepted",
+                "recovered"
+              ]
+            }
+          },
+          "required": [
+            "code",
+            "stage",
+            "input_span",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "report": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/report"
+            },
+            {
+              "properties": {
+                "disposition": {
+                  "const": "rejected"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "error",
+        "report"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "report": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "const": "acceptance-report/0.1"
+        },
+        "disposition": {
+          "enum": [
+            "accepted",
+            "recovered",
+            "rejected"
+          ]
+        },
+        "policy": {
+          "type": "object",
+          "properties": {
+            "profile": {
+              "const": "normalized"
+            },
+            "repair_truncated": {
+              "type": "boolean"
+            },
+            "salvage_nested": {
+              "type": "boolean"
+            },
+            "json5_fallback": {
+              "type": "boolean"
+            },
+            "candidate_selection": {
+              "enum": [
+                "reject_ambiguous",
+                "first",
+                "last"
+              ]
+            },
+            "max_raw_input_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_json_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_nesting_depth": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duplicate_keys": {
+              "const": "reject"
+            },
+            "numbers": {
+              "const": "safe_integers_binary64_fractions"
+            }
+          },
+          "required": [
+            "profile",
+            "repair_truncated",
+            "salvage_nested",
+            "json5_fallback",
+            "candidate_selection",
+            "max_raw_input_bytes",
+            "max_json_bytes",
+            "max_nesting_depth",
+            "duplicate_keys",
+            "numbers"
+          ],
+          "additionalProperties": false
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "was_repaired": {
+                  "type": "boolean"
+                },
+                "was_salvaged": {
+                  "type": "boolean"
+                },
+                "was_extracted": {
+                  "type": "boolean"
+                },
+                "candidate_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "incomplete_reason": {
+                  "enum": [
+                    null,
+                    "unclosed_string",
+                    "unclosed_delimiters"
+                  ]
+                }
+              },
+              "required": [
+                "was_repaired",
+                "was_salvaged",
+                "was_extracted",
+                "candidate_index",
+                "incomplete_reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "checks": {
+          "type": "object",
+          "properties": {
+            "original_syntax": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "effective_syntax": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "deserialization": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "schema": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "application_type": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "application_rules": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            },
+            "parser_route": {
+              "enum": [
+                "unknown",
+                "serde_json",
+                "json5"
+              ]
+            },
+            "value_policy": {
+              "enum": [
+                "passed",
+                "failed",
+                "not_run",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "original_syntax",
+            "effective_syntax",
+            "deserialization",
+            "schema",
+            "application_type",
+            "application_rules",
+            "parser_route",
+            "value_policy"
+          ],
+          "additionalProperties": false
+        },
+        "selection": {
+          "type": "object",
+          "properties": {
+            "coverage": {
+              "enum": [
+                "unknown",
+                "observed"
+              ]
+            },
+            "input_span": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              ]
+            },
+            "candidate_ordinal": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "attempt_ordinal": {
+              "enum": [
+                null,
+                0
+              ]
+            },
+            "attempts": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "coverage",
+            "input_span",
+            "candidate_ordinal",
+            "attempt_ordinal",
+            "attempts"
+          ],
+          "additionalProperties": false
+        },
+        "transformations": {
+          "type": "object",
+          "properties": {
+            "coverage": {
+              "enum": [
+                "unknown",
+                "observed_pipeline"
+              ]
+            },
+            "operations": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "extract_candidate",
+                      "nested_salvage",
+                      "truncation_repair",
+                      "syntax_normalization"
+                    ]
+                  },
+                  "input_span": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "input_span"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "coverage",
+            "operations"
+          ],
+          "additionalProperties": false
+        },
+        "preservation": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "unknown"
+            },
+            "scope": {
+              "type": "null"
+            },
+            "losses": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "status",
+            "scope",
+            "losses"
+          ],
+          "additionalProperties": false
+        },
+        "provider": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "unavailable"
+            }
+          },
+          "required": [
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "policy": {
+                "properties": {
+                  "repair_truncated": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "properties": {
+                      "was_repaired": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "policy": {
+                "properties": {
+                  "salvage_nested": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outcome": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "properties": {
+                      "was_salvaged": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "policy": {
+                "properties": {
+                  "json5_fallback": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "checks": {
+                "properties": {
+                  "parser_route": {
+                    "not": {
+                      "const": "json5"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "contract_version",
+        "disposition",
+        "policy",
+        "outcome",
+        "checks",
+        "selection",
+        "transformations",
+        "preservation",
+        "provider"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

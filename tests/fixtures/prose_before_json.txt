@@ -1,0 +1,2 @@
+Absolutely. Returning JSON below.
+Action: {"tool":"search","args":["rust"]}

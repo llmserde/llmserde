@@ -1,0 +1,171 @@
+[
+  {
+    "id": "clean",
+    "raw": "{\"a\":1}",
+    "status": "accepted",
+    "value": {
+      "a": 1
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "normalized",
+    "raw": "prefix {\"a\":1,} suffix",
+    "status": "accepted",
+    "value": {
+      "a": 1
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "fenced",
+    "raw": "```json\n{\"a\":1}\n```",
+    "status": "accepted",
+    "value": {
+      "a": 1
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": true
+  },
+  {
+    "id": "incomplete",
+    "raw": "{\"a\":\"x",
+    "status": "rejected",
+    "code": "extraction_failed"
+  },
+  {
+    "id": "repair",
+    "raw": "{\"a\":\"x",
+    "repair": true,
+    "status": "accepted",
+    "value": {
+      "a": "x"
+    },
+    "repaired": true,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "salvage",
+    "raw": "{\"args\":[1,2]",
+    "salvage": true,
+    "status": "accepted",
+    "value": [
+      1,
+      2
+    ],
+    "repaired": false,
+    "salvaged": true,
+    "extracted": false
+  },
+  {
+    "id": "no_fusion",
+    "raw": "[1/*x*/2]",
+    "status": "rejected",
+    "code": "parse_failed"
+  },
+  {
+    "id": "competing_actions",
+    "raw": "{\"workspace\":\"x\"} {\"workspace\":7}",
+    "status": "rejected",
+    "code": "ambiguous_candidates"
+  },
+  {
+    "id": "duplicate_identity",
+    "raw": "{\"workspace\":1,\"workspace\":2}",
+    "status": "rejected",
+    "code": "duplicate_key"
+  },
+  {
+    "id": "escaped_duplicate",
+    "raw": "{\"workspace\":1,\"work\\u0073pace\":2}",
+    "status": "rejected",
+    "code": "duplicate_key"
+  },
+  {
+    "id": "unsafe_integer",
+    "raw": "9007199254740993",
+    "status": "rejected",
+    "code": "unsafe_integer"
+  },
+  {
+    "id": "unsafe_exponent",
+    "raw": "9.007199254740993e15",
+    "status": "rejected",
+    "code": "unsafe_integer"
+  },
+  {
+    "id": "unicode_wrapper",
+    "raw": "é {\"a\":1}",
+    "status": "accepted",
+    "value": {
+      "a": 1
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "safe_boundary_decimal",
+    "raw": "9007199254740991.0",
+    "status": "accepted",
+    "value": 9007199254740991.0,
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "depth_limit",
+    "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "status": "rejected",
+    "code": "nesting_too_deep"
+  },
+  {
+    "id": "select_first",
+    "raw": "{\"a\":1} {\"a\":2}",
+    "selection": "first",
+    "status": "accepted",
+    "value": {
+      "a": 1
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "select_last",
+    "raw": "{\"a\":1} {\"a\":2}",
+    "selection": "last",
+    "status": "accepted",
+    "value": {
+      "a": 2
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  },
+  {
+    "id": "representations",
+    "raw": "{\"present\":null,\"items\":[true,false,0,\"é\",\"😀\"],\"object\":{}}",
+    "status": "accepted",
+    "value": {
+      "present": null,
+      "items": [
+        true,
+        false,
+        0,
+        "é",
+        "😀"
+      ],
+      "object": {}
+    },
+    "repaired": false,
+    "salvaged": false,
+    "extracted": false
+  }
+]

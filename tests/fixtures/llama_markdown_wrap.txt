@@ -1,0 +1,10 @@
+```python
+example = {"tool":"example","args":["y"]}
+```
+
+``` JSON
+{
+  "tool": "analyze",
+  "args": ["x"]
+}
+```

@@ -1,0 +1,4 @@
+{"tool": "analyze", "args": ["x"]}
+
+Here's an example:
+{"tool": "example", "args": ["y"]}
