@@ -201,13 +201,20 @@ cases there.
 
 ## Replay the provider corpus
 
-The [current mirrored source record](https://github.com/llmserde/llmserde-conformance/blob/main/SOURCE.json) identifies the provider commit and fixture index digest. The December refresh updates the surface registry and preserves the provider and MCP fixture indexes. [Explore the board](PROVIDER-COMPATIBILITY.md).
+The [current mirrored source record](https://github.com/llmserde/llmserde-conformance/blob/62bd44309a81e82e246d7f430b227ac910ecdb6c/SOURCE.json)
+identifies the provider commit and fixture index digest. The public snapshot
+retains the 30 provider cases and nine MCP boundary cases. [Explore the board](PROVIDER-COMPATIBILITY.md).
 
-The 26 November review used the 30-case index in the generated mirror at
-`90a655be7892`. Its source record names providers `fa68a7f96208` and the
-SHA-256 of the authoring index. The same commands work from that mirror's
-root, an extracted copy, or the matching `llmserde-providers/conformance`
-directory. [Mirror source record](https://github.com/llmserde/llmserde-conformance/blob/main/SOURCE.json)
+Reproduce the 17 December 2026 offline run with Python 3.10 or later.
+Start in an empty directory.
+
+```sh
+git clone https://github.com/llmserde/llmserde-conformance.git
+cd llmserde-conformance
+git checkout --detach 62bd44309a81e82e246d7f430b227ac910ecdb6c
+```
+
+Run the following commands at the root of that checkout.
 
 ```sh
 python3 examples/replay.py --report independent-report.json

@@ -86,9 +86,8 @@ Execution identities (not a new combined release manifest):
   The shared 5,225,374,496-byte GGUF's SHA-256 was independently recomputed:
   `a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f`.
 
-The project retained the execution records separately. The public corpus
-contains no copies of these runs. The table gives the SHA-256 digest of
-each result file.
+Each execution record is retained separately. It is not a published corpus asset
+or a website build input. The table gives the SHA-256 digest of each result file.
 
 | Record | SHA-256 |
 |---|---|
