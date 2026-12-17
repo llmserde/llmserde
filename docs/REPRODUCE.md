@@ -201,7 +201,7 @@ cases there.
 
 ## Replay the provider corpus
 
-The [current mirrored source record](https://github.com/llmserde/llmserde-conformance/blob/62bd44309a81e82e246d7f430b227ac910ecdb6c/SOURCE.json)
+The [current mirrored source record](https://github.com/llmserde/llmserde-conformance/blob/973514886744298d9b6a9f57c8152db7556fb53b/SOURCE.json)
 identifies the provider commit and fixture index digest. The public snapshot
 retains the 30 provider cases and nine MCP boundary cases. [Explore the board](PROVIDER-COMPATIBILITY.md).
 
@@ -211,7 +211,7 @@ Start in an empty directory.
 ```sh
 git clone https://github.com/llmserde/llmserde-conformance.git
 cd llmserde-conformance
-git checkout --detach 62bd44309a81e82e246d7f430b227ac910ecdb6c
+git checkout --detach 973514886744298d9b6a9f57c8152db7556fb53b
 ```
 
 Run the following commands at the root of that checkout.
