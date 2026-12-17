@@ -97,14 +97,24 @@ that guard to change the order.
 | Gate | Requirement | Latest evidence | Remaining action |
 |---|---|---|---|
 | 1.1 | Rust fmt, tests, strict Clippy, docs and MSRV 1.88 on the manifest-selected graphs | The 12 December graph at core `3fa8265f0f76` passed locally. All six crates passed formatting, all-feature tests, strict Clippy, warning-denied docs and the 1.88 check. Cargo reported 31 ignored in providers: 29 opt-in deployment tests and two documentation examples. The separate Linux packaged-source rehearsal completed all 57 steps. | Repeat on changed package inputs. |
-| 1.2 | Hosted CI completes all substantive jobs on the candidate commits | On 12 December, six suites stopped at sibling checkout after the organization transfer. JSON Schema passed. | Run CI on the public revisions and confirm each sibling checkout matches its manifest. |
+| 1.2 | Hosted CI completes all substantive jobs on the candidate commits | PASS on 17 December 2026 for the seven public source snapshots linked below. | Check the exact release commits again before tagging. |
 | 1.3 | Bindings suites, recipes and packaging rehearsal on installed artifacts | The previous candidate passed at bindings `933ab37ef20b`. The November rehearsal `46316906592` passed all 24 jobs. It built eight Node targets and five wheels. Nine installed-archive jobs each matched 18 reference envelopes across Linux x64, macOS arm64 and Windows x64. An earlier November rehearsal ran as `46311732707`. | Repeat the hosted matrix on the public revisions. Public registry installs belong to gate 4.1. |
 | 1.4 | Review vendor drift with regressions and regenerate the provider mirror | PASS on 12 December. The local [upstream comparison](https://github.com/llmserde/llmserde-providers/blob/main/scripts/check-vendor-contracts.py) reported no remaining differences after review. See the [current mirror record](https://github.com/llmserde/llmserde-conformance/blob/main/SOURCE.json) for the provider revision and fixture index digest. The [board](PROVIDER-COMPATIBILITY.md) records replay limits for signed turns, native tool IDs and opaque fields. | Continue scheduled checks. Review behavior separately from declaration changes. |
 | 1.5 | Confirm crates.io, PyPI and npm publishers and first-publication route | BLOCKED pending owner verification. | Configure publishers and decide the bootstrap route. |
 | 1.6 | Downstream manifests select the reviewed upstream commits | The release manifests pin CLI and bindings to the launch core. | Reconcile manifests and qualify again if the release graph changes. |
 
-An earlier providers CI run completed conformance tooling, the offline vendor baseline
-and the SDK replay. The provider reference decoder reported **27 pass and
+The seven initial public CI runs completed 43 jobs on 17 December 2026.
+The following links identify the revisions and the checks GitHub ran.
+
+- [Core at 7b8dbdc](https://github.com/llmserde/llmserde/actions/runs/50170326534)
+- [Provider adapters at a37bddb](https://github.com/llmserde/llmserde-providers/actions/runs/50170327151)
+- [JSON Schema at f47938d](https://github.com/llmserde/llmserde-jsonschema/actions/runs/50170052430)
+- [Typed API at 3901f6f](https://github.com/llmserde/llmserde-typed/actions/runs/50170329642)
+- [Client at c5b00c8](https://github.com/llmserde/llmserde-client/actions/runs/50170331789)
+- [CLI at 07d1e97](https://github.com/llmserde/llmserde-cli/actions/runs/50170335056)
+- [Python and Node bindings at 5da9763](https://github.com/llmserde/llmserde-bindings/actions/runs/50170332371)
+
+The provider reference decoder reported **27 pass and
 3 unsupported** across its 30 fixtures. The separate nine-case MCP boundary
 replay reported 3 pass and 6 unsupported without its optional Python schema
 validator. The Rust MCP host recipe passed 33 offline tests.
@@ -115,7 +125,7 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 | Gate | Requirement | Status |
 |---|---|---|
 | 2.1 | Check the exposed source and history of every implementation repository and the site | Public source snapshots. Review each final commit before tagging. |
-| 2.2 | Verify anonymous access to every pinned sibling and rerun hosted CI with the default job token | Verify on the selected public commits. |
+| 2.2 | Verify anonymous access to every pinned sibling and rerun hosted CI with the default job token | PASS on 17 December 2026. Anonymous clones of all nine public repositories contained all 17 pinned dependency references. The public CI runs above use the default job token. |
 | 2.3 | Confirm branch protection and confidential vulnerability reporting | Security email is active. Check repository protections separately. |
 | 2.4 | Configure each publishing repository’s protected `release` environment with a required reviewer, deployments limited to `v*` tags, no administrator bypass and only the required publishing credentials | Pending owner verification. |
 
@@ -133,7 +143,7 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 | Gate | Requirement | Status |
 |---|---|---|
 | 4.1 | Fresh registry consumers for Rust feature sets, Python wheels and Node root/platform packages on each promised platform, without sibling paths or credentials | NOT_RUN. The November consumers installed local files. |
-| 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | NOT_RUN |
+| 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/8b12a9cb68f67186fa4d080ced3327d2dcdc895b). All 29 pages matched the export. We checked internal links and 135 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
 | 4.3 | Confirm general and confidential mail delivery and check the advisory route from outside the organization | The owner confirms that `hello@llmserde.org` and `security@llmserde.org` are active. An external advisory test remains unverified. |
 | 4.4 | Opt-in live request and stream per priority surface, with date, model, protocol and sanitized provenance | NOT_RUN |
 
