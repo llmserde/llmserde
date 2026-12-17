@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    # The release job checks the completed branch run for the tagged SHA.
+    branches: ['**']
   pull_request:
 
 permissions:

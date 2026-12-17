@@ -2,10 +2,11 @@
 
 **Turn LLM output into typed values with inspectable acceptance evidence.**
 
-> **Public source for 0.1.0.** Build from source while publication to
-> crates.io, PyPI and npm is pending. Start with the [checked-value quickstarts](docs/GETTING_STARTED.md)
-> for Rust, Python and TypeScript. Read [what a returned value guarantees](docs/rfcs/0004-acceptance-report.md)
-> and the [verification evidence](docs/ACCEPTANCE-VERIFICATION.md).
+> **Version 0.1.0.** Check [package availability](https://llmserde.org/launch.html)
+> for crates.io, PyPI and npm. The [quickstarts](https://llmserde.org/getting-started.html)
+> cover Rust, Python and TypeScript, including source builds. Read
+> [what a returned value guarantees](https://llmserde.org/rfcs/0004-acceptance-report.html)
+> and the [verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md).
 
 LLMs wrap JSON in markdown fences, add `// comments`, leave trailing commas,
 emit UTF-8 BOMs, or truncate mid-stream. `llmserde` handles all of that so
@@ -192,8 +193,8 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ```
 
-This shows the dependency declaration; it is not proof of registry availability.
-See the quickstart for the identified artifact installation status.
+Check [crates.io](https://crates.io/crates/llmserde) for the pinned version
+or use the [source setup](#working-on-the-family-locally).
 
 Alternative dependency selection: OpenAI conversion.
 

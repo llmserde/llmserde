@@ -51,18 +51,18 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="openai-chat">
 <summary><strong>OpenAI</strong> · Chat Completions v1<small>Offline fixture · SDK replay</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/openai.rs">Scope and source</a> · <a href="#openai-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Chat tool arguments and repeated stream deltas. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/openai/stream_repeated_token.json">Evidence</a></p>
-<p><strong>SDK replay</strong> · OpenAI Python 3.10.0 parsed seven selected Chat fixtures via in-memory HTTP. The other 23 corpus cases were not run by this bridge. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/examples/openai_sdk/README.md">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/openai.rs">Scope and source</a> · <a href="#openai-chat">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Chat tool arguments and repeated stream deltas. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/openai/stream_repeated_token.json">Evidence</a></p>
+<p><strong>SDK replay</strong> · OpenAI Python 3.10.0 parsed seven selected Chat fixtures via in-memory HTTP. The other 23 corpus cases were not run by this bridge. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/examples/openai_sdk/README.md">Evidence</a></p>
 <p><strong>Limit</strong> · The seven inputs span four serving implementations. First-party SDK replay establishes neither live service behavior nor independent adoption.</p>
 <p><strong>External check requested (E01)</strong> · Report the model, reasoning effort and one accepted and one truncated tool call.</p>
 </details>
 
 <details class="provider-entry" id="openai-responses">
 <summary><strong>OpenAI</strong> · Responses v1<small>Offline fixture</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/responses/mod.rs">Scope and source</a> · <a href="#openai-responses">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Native output items, interleaved events and truncated arguments. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/openai_responses/stream_truncated_function_call.json">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Eight additional output items retained as opaque JSON in whole replies and individual output_item.done events. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/december_contracts.rs">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/responses/mod.rs">Scope and source</a> · <a href="#openai-responses">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Native output items, interleaved events and truncated arguments. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/openai_responses/stream_truncated_function_call.json">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Eight additional output items retained as opaque JSON in whole replies and individual output_item.done events. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/december_contracts.rs">Evidence</a></p>
 <p><a href="#review-openai-items">Pinned upstream declaration and digest</a></p>
 <p><strong>Limit</strong> · The SDK watch checks union membership. It does not execute tools or verify complete stream lifecycles.</p>
 <p><strong>External check requested (E03)</strong> · Check explicit strictness and a multi-item continuation. Record which final message supplied the answer.</p>
@@ -70,11 +70,11 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="anthropic-messages">
 <summary><strong>Anthropic</strong> · Messages 2023-06-01<small>Offline fixture · Historical deployment</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/anthropic.rs">Scope and source</a> · <a href="#anthropic-messages">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Thinking, signature deltas, message termination and tool use. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/anthropic/stream_thinking_and_signature.json">Evidence</a></p>
-<p><strong>Historical deployment</strong> · 15 October 2026 · claude-haiku-5-5. Eight Messages requests, thinking disabled, including an inert continuation and truncation. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/PROVIDER_MAINTENANCE.md#anthropic-messages-deployment-observation">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Native tool results preserve running, completed and failed status. The application owns the async wait lifecycle. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/december_contracts.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · One output_config carries both schema and effort. Conflicting formats fail before transmission. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/anthropic_output_config.rs">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/anthropic.rs">Scope and source</a> · <a href="#anthropic-messages">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Thinking, signature deltas, message termination and tool use. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/anthropic/stream_thinking_and_signature.json">Evidence</a></p>
+<p><strong>Historical deployment</strong> · 15 October 2026 · claude-haiku-5-5. Eight Messages requests, thinking disabled, including an inert continuation and truncation. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/PROVIDER_MAINTENANCE.md#anthropic-messages-deployment-observation">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Native tool results preserve running, completed and failed status. The application owns the async wait lifecycle. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/december_contracts.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · One output_config carries both schema and effort. Conflicting formats fail before transmission. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/anthropic_output_config.rs">Evidence</a></p>
 <p><a href="#review-anthropic-tool-result">Pinned upstream declaration and digest</a></p>
 <p><strong>Limit</strong> · The historical run retained canonical captures. Its raw receipt is private. The managed agent and Claude Code surfaces are outside this observation.</p>
 <p><strong>External check requested (L05)</strong> · Check schema plus effort on a named model, then a completed tool turn and a refusal.</p>
@@ -82,10 +82,10 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="google-generate-content">
 <summary><strong>Google Gemini</strong> · GenerateContent v1beta<small>Offline fixture</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/google.rs">Scope and source</a> · <a href="#google-generate-content">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Signed text, native call IDs and ordered parallel tool results in complete and accumulated replies. Incomplete signed turns fail replay. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/google_conversion.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Native usage retains serviceTier. Unsupported cache and logging settings fail explicitly. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/december_contracts.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · GenerateContent v1beta JSON requests use responseFormat.text. Tests cover legacy JSON inputs, filtered candidates, prompt blocks, usage-only frames and argumentless calls. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/google_generate_content.rs">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/google.rs">Scope and source</a> · <a href="#google-generate-content">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Signed text, native call IDs and ordered parallel tool results in complete and accumulated replies. Incomplete signed turns fail replay. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/google_conversion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Native usage retains serviceTier. Unsupported cache and logging settings fail explicitly. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/december_contracts.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · GenerateContent v1beta JSON requests use responseFormat.text. Tests cover legacy JSON inputs, filtered candidates, prompt blocks, usage-only frames and argumentless calls. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/google_generate_content.rs">Evidence</a></p>
 <p><a href="#review-google">Pinned upstream declaration and digest</a></p>
 <p><strong>Limit</strong> · Replay requires intact assistant metadata and ordered tool results. Compound media, server toolCall Parts, partial arguments and automatic continuation remain unsupported.</p>
 <p><strong>External check requested (G01)</strong> · Check responseFormat.text on a named model. Separately replay a signed call through the last Part and record a filtered or incomplete control.</p>
@@ -93,10 +93,10 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="mistral-chat">
 <summary><strong>Mistral</strong> · Chat Completions v1<small>Offline fixture</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/mistral.rs">Scope and source</a> · <a href="#mistral-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Opaque usage.prompt_tokens_details on the tested native, canonical and accumulated paths. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/mistral_metadata.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Watermarking and service-tier options serialize via extras, including omitted and false values. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/december_contracts.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Whole and streamed thinking lists separate reasoning from answer text. Mixed events, null tool lists and malformed chunks have controls. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/mistral_reasoning.rs">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/mistral.rs">Scope and source</a> · <a href="#mistral-chat">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Opaque usage.prompt_tokens_details on the tested native, canonical and accumulated paths. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/mistral_metadata.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Watermarking and service-tier options serialize via extras, including omitted and false values. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/december_contracts.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Whole and streamed thinking lists separate reasoning from answer text. Mixed events, null tool lists and malformed chunks have controls. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/mistral_reasoning.rs">Evidence</a></p>
 <p><a href="#review-mistral">Pinned upstream declaration and digest</a></p>
 <p><strong>Limit</strong> · Text inside thinking is supported. Reference chunks fail. For exact multi-turn replay keep the native frames, including signature and closed fields.</p>
 <p><strong>External check requested (L05)</strong> · Check Large 4 with an explicit reasoning effort. Compare whole and streamed answers across the thinking-to-text transition.</p>
@@ -104,18 +104,18 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="ollama-native">
 <summary><strong>Ollama</strong> · Native /api/chat · NDJSON<small>Offline fixture · Historical deployment</small></summary>
-<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/ollama.rs">Scope and source</a> · <a href="#ollama-native">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Terminal native NDJSON and whole tool calls. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/ollama/native_stream.json">Evidence</a></p>
+<p>Native codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/ollama.rs">Scope and source</a> · <a href="#ollama-native">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Terminal native NDJSON and whole tool calls. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/ollama/native_stream.json">Evidence</a></p>
 <p><strong>Historical deployment</strong> · 13 October 2026 · Ollama 0.33.3, Qwen3:8b Q4_K_M, Vulkan and NDJSON. <a href="https://github.com/llmserde/llmserde-client/blob/eff26efd87b3ad4a21ed31c9e5712b49c3617930/docs/TRANSPORT-VERIFICATION.md#local-qwen-matrix-13-october-2026">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Native and locally assigned tool IDs remain distinct across full replies, NDJSON frames and replay. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/ollama_native_identity.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Native and locally assigned tool IDs remain distinct across full replies, NDJSON frames and replay. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/ollama_native_identity.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The recorded outcome belongs to this engine, model and configuration.</p>
 <p><strong>External check requested (L01)</strong> · Replay a native terminal event on an identified Ollama deployment.</p>
 </details>
 
 <details class="provider-entry" id="ollama-compatible">
 <summary><strong>Ollama</strong> · Compatible Chat /v1 · SSE<small>Offline fixture · Historical deployment</small></summary>
-<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/ollama.rs">Scope and source</a> · <a href="#ollama-compatible">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Reasoning and continuation on the compatible Chat route. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/ollama_compatible_reasoning.rs">Evidence</a></p>
+<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/ollama.rs">Scope and source</a> · <a href="#ollama-compatible">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Reasoning and continuation on the compatible Chat route. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/ollama_compatible_reasoning.rs">Evidence</a></p>
 <p><strong>Historical deployment</strong> · 13 October 2026 · Ollama 0.33.3, Qwen3:8b Q4_K_M, Vulkan and SSE. <a href="https://github.com/llmserde/llmserde-client/blob/eff26efd87b3ad4a21ed31c9e5712b49c3617930/docs/TRANSPORT-VERIFICATION.md#local-qwen-matrix-13-october-2026">Evidence</a></p>
 <p><strong>Limit</strong> · This surface has adapter regressions and a historical run. The native NDJSON corpus case measures a different route.</p>
 <p><strong>External check requested (L05)</strong> · Contribute a compatible Chat reasoning/history regression.</p>
@@ -123,8 +123,8 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="vllm-chat">
 <summary><strong>vLLM</strong> · Compatible Chat /v1 · SSE<small>Offline fixture · Historical deployment</small></summary>
-<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/vllm.rs">Scope and source</a> · <a href="#vllm-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Named reasoning fields and fragmented tool arguments. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/vllm/stream_reasoning_tool_call.json">Evidence</a></p>
+<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/vllm.rs">Scope and source</a> · <a href="#vllm-chat">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Named reasoning fields and fragmented tool arguments. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/vllm/stream_reasoning_tool_call.json">Evidence</a></p>
 <p><strong>Historical deployment</strong> · 13 October 2026 · vLLM 0.31.0+rocm723, Qwen/Qwen3-4B BF16, ROCm 7.2.3. <a href="https://github.com/llmserde/llmserde-client/blob/eff26efd87b3ad4a21ed31c9e5712b49c3617930/docs/TRANSPORT-VERIFICATION.md#local-qwen-matrix-13-october-2026">Evidence</a></p>
 <p><strong>Limit</strong> · Coverage depends on the server, model, parsers and chat template. The canonical captures are not original HTTP bytes.</p>
 <p><strong>External check requested (L05)</strong> · Submit one metadata-retention case with the server version and template.</p>
@@ -132,8 +132,8 @@ The application could tell them apart from the returned token IDs.
 
 <details class="provider-entry" id="llamacpp-chat">
 <summary><strong>llama.cpp</strong> · Compatible Chat /v1 · SSE<small>Offline fixture · Historical deployment</small></summary>
-<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/src/providers/llama_cpp.rs">Scope and source</a> · <a href="#llamacpp-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Native timing fields on the selected Chat path. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/transcripts/llama_cpp/response_with_timings.json">Evidence</a></p>
+<p>Compatibility codec · <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/src/providers/llama_cpp.rs">Scope and source</a> · <a href="#llamacpp-chat">Link to this surface</a></p>
+<p><strong>Offline fixture</strong> · Native timing fields on the selected Chat path. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/transcripts/llama_cpp/response_with_timings.json">Evidence</a></p>
 <p><strong>Historical deployment</strong> · 13 October 2026 · upstream llama.cpp 411d548515017ca75c2a12c39659b6e7e1551dd7, Qwen3 8B Q4_K_M GGUF, Vulkan. <a href="https://github.com/llmserde/llmserde-client/blob/eff26efd87b3ad4a21ed31c9e5712b49c3617930/docs/TRANSPORT-VERIFICATION.md#local-qwen-matrix-13-october-2026">Evidence</a></p>
 <p><strong>Limit</strong> · The upstream run is distinct from the earlier Ollama-bundled llama-server observation.</p>
 <p><strong>External check requested (L05)</strong> · Contribute an identified server, model and expected timing or streaming observation.</p>
@@ -144,7 +144,7 @@ The application could tell them apart from the returned token IDs.
 <details class="provider-entry" id="omlx-chat">
 <summary><strong>oMLX</strong> · Local compatible Chat<small>Offline fixture</small></summary>
 <p>Client profile · <a href="https://github.com/llmserde/llmserde-client/blob/eff26efd87b3ad4a21ed31c9e5712b49c3617930/docs/OMLX.md">Scope and source</a> · <a href="#omlx-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Source-derived reasoning, null-content and tool-call controls. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/omlx_wire_tests.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Source-derived reasoning, null-content and tool-call controls. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/omlx_wire_tests.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The profile uses the shared Chat codec. The client does not expose the successful-response warning header when schema generation falls back.</p>
 <p><strong>External check requested (L03)</strong> · Contribute an identified oMLX server and model with its schema-fallback observation.</p>
 </details>
@@ -186,9 +186,9 @@ The application could tell them apart from the returned token IDs.
 <details class="provider-entry" id="openrouter-chat">
 <summary><strong>OpenRouter</strong> · Documented compatible Chat endpoint<small>Documented route · Offline fixture</small></summary>
 <p>Documented route · <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/examples/openrouter_openai_compatible.rs">Scope and source</a> · <a href="#openrouter-chat">Link to this surface</a></p>
-<p><strong>Offline fixture</strong> · Stream replay keeps ordered reasoning_details with tool calls. The accumulator reports invalid sequences per choice. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/openrouter_reasoning_details.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Stream replay keeps ordered reasoning_details with tool calls. The accumulator reports invalid sequences per choice. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/openrouter_reasoning_details.rs">Evidence</a></p>
 <p><strong>Offline fixture</strong> · Local example checks require the requested object and completion. Truncated, filtered, refused and blank responses fail. <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/tests/hosted_examples.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/hosted_completion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/hosted_completion.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The upstream and route matter. Check has_invalid_reasoning_details before replay. A locally reconstructed history has no proof of upstream acceptance.</p>
 <p><strong>External check requested (L05)</strong> · Report the route, upstream model and whether ordered reasoning blocks survive a streamed tool continuation.</p>
 </details>
@@ -197,7 +197,7 @@ The application could tell them apart from the returned token IDs.
 <summary><strong>Groq</strong> · Documented compatible Chat endpoint<small>Documented route · Offline fixture</small></summary>
 <p>Documented route · <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/examples/groq_openai_compatible.rs">Scope and source</a> · <a href="#groq-chat">Link to this surface</a></p>
 <p><strong>Offline fixture</strong> · Local example checks require the requested object and completion. Truncated, filtered, refused and blank responses fail. <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/tests/hosted_examples.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/hosted_completion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/hosted_completion.rs">Evidence</a></p>
 <p><strong>Limit</strong> · Endpoint configuration gives no model-level tool or schema guarantee.</p>
 <p><strong>External check requested (L05)</strong> · Check max_completion_tokens on the selected model. Test schema support and tool selection separately.</p>
 </details>
@@ -206,7 +206,7 @@ The application could tell them apart from the returned token IDs.
 <summary><strong>xAI</strong> · Documented compatible Chat endpoint<small>Documented route · Offline fixture</small></summary>
 <p>Documented route · <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/examples/xai_openai_compatible.rs">Scope and source</a> · <a href="#xai-chat">Link to this surface</a></p>
 <p><strong>Offline fixture</strong> · Local example checks require the requested object and completion. Truncated, filtered, refused and blank responses fail. <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/tests/hosted_examples.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/hosted_completion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/hosted_completion.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The separate Responses surface is outside this Chat target.</p>
 <p><strong>External check requested (L05)</strong> · Check the visible output cap and tool completion for the named Chat model. Record the finish reason.</p>
 </details>
@@ -215,7 +215,7 @@ The application could tell them apart from the returned token IDs.
 <summary><strong>Together AI</strong> · Documented compatible Chat endpoint<small>Documented route · Offline fixture</small></summary>
 <p>Documented route · <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/examples/together_openai_compatible.rs">Scope and source</a> · <a href="#together-chat">Link to this surface</a></p>
 <p><strong>Offline fixture</strong> · Local example checks require the requested object and completion. Truncated, filtered, refused and blank responses fail. <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/tests/hosted_examples.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/hosted_completion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/hosted_completion.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The model ID and extra request controls are deployment-specific.</p>
 <p><strong>External check requested (L05)</strong> · Identify a current model and a control showing whether the service honors the requested parameter.</p>
 </details>
@@ -224,7 +224,7 @@ The application could tell them apart from the returned token IDs.
 <summary><strong>Cohere</strong> · Documented compatible Chat endpoint<small>Documented route · Offline fixture</small></summary>
 <p>Documented route · <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/examples/cohere_openai_compatible.rs">Scope and source</a> · <a href="#cohere-chat">Link to this surface</a></p>
 <p><strong>Offline fixture</strong> · Local example checks require the requested object and completion. Truncated, filtered, refused and blank responses fail. <a href="https://github.com/llmserde/llmserde/blob/ad2205d4014af698e00830ed74ef6c04a8d9ca49/tests/hosted_examples.rs">Evidence</a></p>
-<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/tests/hosted_completion.rs">Evidence</a></p>
+<p><strong>Offline fixture</strong> · Synthetic smoke controls check stop reasons, object shape and complete search_code arguments. The real deployment tests are opt-in. <a href="https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/tests/hosted_completion.rs">Evidence</a></p>
 <p><strong>Limit</strong> · The example offers a tool without forcing selection. A text response can be valid API behavior but cannot qualify the tool path.</p>
 <p><strong>External check requested (L05)</strong> · Check the JSON object with its sibling schema. Record whether the model actually selected the offered tool.</p>
 </details>
@@ -291,9 +291,9 @@ The application could tell them apart from the returned token IDs.
 
 <p id="review-mistral-request"><a href="https://github.com/mistralai/client-python/blob/5af31d9b22a108478afafe9c9347c725fb918c07/docs/models/chatcompletionrequest.md">mistralai/client-python · docs/models/chatcompletionrequest.md</a>. Request fields including watermarking and service tier. Serialization tests do not establish service eligibility. SHA-256 <code>b96bed6cee3743c837117c1fdfd4d4a02e31e5b424f6467ce52fb284a7229244</code>.</p>
 
-The [scheduled comparison](https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/scripts/check-vendor-contracts.py) watches moving upstream documents. It checks selected names and types. The shared Rust field inventory can hide a same-named field in another adapter. The [Gemini v1beta REST check](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta) checks the JSON response format, MIME enum, signed Parts and function arguments separately from the SDK. Separate SDK checks compare selected Google tool and generation types, Anthropic tool results, Ollama messages and calls, Mistral requests and tiers, and OpenAI Responses output and stream union members. Deployment behavior and full event lifecycles need independent verification.
+The [scheduled comparison](https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/scripts/check-vendor-contracts.py) watches moving upstream documents. It checks selected names and types. The shared Rust field inventory can hide a same-named field in another adapter. The [Gemini v1beta REST check](https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta) checks the JSON response format, MIME enum, signed Parts and function arguments separately from the SDK. Separate SDK checks compare selected Google tool and generation types, Anthropic tool results, Ollama messages and calls, Mistral requests and tiers, and OpenAI Responses output and stream union members. Deployment behavior and full event lifecycles need independent verification.
 
-[Provider registry](https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/provider-registry.json) · [Registry schema](https://github.com/llmserde/llmserde-providers/blob/a37bddbb9c24efdf77be5d6f1adc5d1c492e977f/conformance/provider-registry.schema.json) · format `1`, provider commit `a37bddbb9c24efdf77be5d6f1adc5d1c492e977f`, registry SHA-256 `2c808a9f6629c7a4ca04d3c7700ae3af21206611d2643b585cfb6fac4d8b066f`.
+[Provider registry](https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/provider-registry.json) · [Registry schema](https://github.com/llmserde/llmserde-providers/blob/9a772fe13f0c9cf45cf25f31441b646fd666964d/conformance/provider-registry.schema.json) · format `1`, provider commit `9a772fe13f0c9cf45cf25f31441b646fd666964d`, registry SHA-256 `2c808a9f6629c7a4ca04d3c7700ae3af21206611d2643b585cfb6fac4d8b066f`.
 
 <!-- END PROVIDER REGISTRY -->
 
