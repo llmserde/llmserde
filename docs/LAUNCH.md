@@ -25,7 +25,7 @@ evidence does and does not establish is indexed in
 
 ## Release identity
 
-The planned package release tag is `v0.1.0`. The six Rust packages, Python distribution and nine
+The release tag is `v0.1.0`. The six Rust packages, Python distribution and nine
 npm packages use `0.1.0`. The wire identifier is `acceptance-report/0.1`.
 Published dependencies between family crates select exactly `=0.1.0`.
 The provider corpus retains its own format version, `v1`.
@@ -47,8 +47,8 @@ registry, or executed on any platform.
 
 The 3 October bindings rehearsal built eight Node and five Python targets at
 `841b0bd3522e810434ee9fb59e77bf8753430047`. It installed archives on Linux,
-macOS and Windows smoke hosts. Gate 1.3 below records the later rehearsal
-on the November bindings candidate. The October run was `37112134938`.
+macOS and Windows smoke hosts. Gate 1.3 below records the December rehearsal
+on the tagged source. The October run was `37112134938`.
 
 ## Product requirements
 
@@ -106,16 +106,18 @@ that guard to change the order.
 
 ## Package verification for 0.1.0
 
-The table links the GitHub CI run for each release input. All six Rust registry downloads matched the archive digests recorded before upload. The Rust release tag workflows failed when Cargo interpreted a nested extraction directory as part of the checkout workspace. We preserved the tags and moved the verification of published bytes to an isolated directory.
+The table links the GitHub CI run for each release input. All six Rust registry downloads matched the archive digests recorded before upload. The original tag workflows for the five Rust libraries failed when Cargo treated the extraction directory as part of the source workspace. The CLI tag passed its build and verification steps and stopped at deployment review.
+
+We kept all six tags unchanged. Each **archive check** below downloaded the published crate, matched its checksum and source revision, then built and tested it in an isolated directory. All six checks passed.
 
 | Package | Source CI | Registry |
 |---|---|---|
-| llmserde-jsonschema | [5414f2d](https://github.com/llmserde/llmserde-jsonschema/actions/runs/50176998175) | [crates.io 0.1.0](https://crates.io/crates/llmserde-jsonschema/0.1.0) |
-| llmserde-providers | [9a772fe](https://github.com/llmserde/llmserde-providers/actions/runs/50177001976) | [crates.io 0.1.0](https://crates.io/crates/llmserde-providers/0.1.0) |
-| llmserde | [46c2d8d](https://github.com/llmserde/llmserde/actions/runs/50177009875) | [crates.io 0.1.0](https://crates.io/crates/llmserde/0.1.0) |
-| llmserde-typed | [3ba99f6](https://github.com/llmserde/llmserde-typed/actions/runs/50177011113) | [crates.io 0.1.0](https://crates.io/crates/llmserde-typed/0.1.0) |
-| llmserde-client | [8b93612](https://github.com/llmserde/llmserde-client/actions/runs/50177014707) | [crates.io 0.1.0](https://crates.io/crates/llmserde-client/0.1.0) |
-| llmserde-cli | [69ae540](https://github.com/llmserde/llmserde-cli/actions/runs/50177020262) | [crates.io 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0) |
+| llmserde-jsonschema | [5414f2d](https://github.com/llmserde/llmserde-jsonschema/actions/runs/50176998175) | [crates.io 0.1.0](https://crates.io/crates/llmserde-jsonschema/0.1.0) · [archive check](https://github.com/llmserde/llmserde-jsonschema/actions/runs/50178900260) |
+| llmserde-providers | [9a772fe](https://github.com/llmserde/llmserde-providers/actions/runs/50177001976) | [crates.io 0.1.0](https://crates.io/crates/llmserde-providers/0.1.0) · [archive check](https://github.com/llmserde/llmserde-providers/actions/runs/50178904774) |
+| llmserde | [46c2d8d](https://github.com/llmserde/llmserde/actions/runs/50177009875) | [crates.io 0.1.0](https://crates.io/crates/llmserde/0.1.0) · [archive check](https://github.com/llmserde/llmserde/actions/runs/50178910518) |
+| llmserde-typed | [3ba99f6](https://github.com/llmserde/llmserde-typed/actions/runs/50177011113) | [crates.io 0.1.0](https://crates.io/crates/llmserde-typed/0.1.0) · [archive check](https://github.com/llmserde/llmserde-typed/actions/runs/50178915634) |
+| llmserde-client | [8b93612](https://github.com/llmserde/llmserde-client/actions/runs/50177014707) | [crates.io 0.1.0](https://crates.io/crates/llmserde-client/0.1.0) · [archive check](https://github.com/llmserde/llmserde-client/actions/runs/50178920483) |
+| llmserde-cli | [69ae540](https://github.com/llmserde/llmserde-cli/actions/runs/50177020262) | [crates.io 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0) · [archive check](https://github.com/llmserde/llmserde-cli/actions/runs/50179959845) |
 | llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | PyPI and npm pending |
 
 The provider reference decoder reported **27 pass and
@@ -129,8 +131,8 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 | Gate | Requirement | Status |
 |---|---|---|
 | 2.1 | Check the exposed source and history of every implementation repository and the site | Public source snapshots. Review each final commit before tagging. |
-| 2.2 | Verify anonymous access to every pinned sibling and rerun hosted CI with the default job token | PASS on 17 December 2026. Anonymous clones of all nine public repositories contained all 17 pinned dependency references. The public CI runs above use the default job token. |
-| 2.3 | Confirm branch protection and confidential vulnerability reporting | PASS. All nine public main branches block deletion and force pushes. Private vulnerability reporting is enabled and the security email is active. |
+| 2.2 | Verify anonymous access to every pinned sibling and rerun hosted CI with the default job token | PASS on 17 December 2026. Anonymous clones of the eight source repositories and the website contained all 17 pinned dependency references. The public CI runs above use the default job token. |
+| 2.3 | Confirm branch protection and confidential vulnerability reporting | PASS. The eight source repositories, the website and the APT archive block deletion and force pushes on their main branches. Private vulnerability reporting is enabled and the security email is active. |
 | 2.4 | Verify the seven release environments | Each requires a reviewer, permits only v* tags and disallows administrator bypass. Registry access and the conformance mirror have separate checks. |
 
 ### Phase 3 — publication from verified source
@@ -146,8 +148,8 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 
 | Gate | Requirement | Status |
 |---|---|---|
-| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. APT authenticated the signed index and downloaded 0.1.0-1. Both APT and aptitude resolved the package by name. Python and Node.js registry installs are pending. |
-| 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/8b12a9cb68f67186fa4d080ced3327d2dcdc895b). All 29 pages matched the export. We checked internal links and 135 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
+| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. On a clean Debian 12 amd64 system, apt-get and aptitude each installed and removed the CLI twice from the signed repository. The downloaded package matched the release checksum and the installed CLI passed all 57 checks. Python and Node.js registry installs are pending. |
+| 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/b4e9355058e85a33273dc6288177420ea9ecb8d4). All 29 pages matched the export. We checked 1,115 internal links and 145 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
 | 4.3 | Confirm general and confidential mail delivery and check the advisory route from outside the organization | The owner confirms that `hello@llmserde.org` and `security@llmserde.org` are active. An external advisory test remains unverified. |
 | 4.4 | Opt-in live request and stream per priority surface, with date, model, protocol and sanitized provenance | NOT_RUN |
 
