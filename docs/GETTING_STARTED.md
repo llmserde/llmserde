@@ -47,7 +47,7 @@ Use Rust 1.88 or newer. A Cargo project can use either directly.
 
 **[Python wheels for 0.1.0](https://pypi.org/project/llmserde/0.1.0/) are on PyPI.** Use the
 [Python example](#python-compose-a-runtime-decoder) without a Rust toolchain.
-The main npm package is pending. For Node.js or Python source builds,
+[`llmserde@0.1.0` is on npm](https://www.npmjs.com/package/llmserde/v/0.1.0). For Node.js or Python source builds,
 start from the [sibling source checkouts](CONTRIBUTING-SETUP.md). For matching
 bindings inputs, use the revisions in
 [`llmserde-bindings/release/manifest.json`](https://github.com/llmserde/llmserde-bindings/blob/main/release/manifest.json).
@@ -198,7 +198,15 @@ The seven npm targets are Linux x64 and ARM64 with glibc or musl, macOS x64 and 
 **Windows x64 requires a source build**, including x64 Node on Windows ARM64.
 Use `node -p "process.platform + ' ' + process.arch"` to check which Node executable you run.
 
-**The main npm package is pending.** Use the source build below with Node 24.
+On a supported platform with Node 24, keep optional dependencies enabled.
+In a new directory, run
+
+```bash
+npm init -y
+npm install --save-exact llmserde@0.1.0
+```
+
+Save `example.mts` in that directory. The example uses the package import.
 
 For a source build, start with the [source checkouts](#install) and Rust.
 On Windows x64, use the MSVC Rust toolchain with the Visual Studio C++ build tools.
@@ -210,14 +218,13 @@ node ../scripts/node-tools.mjs install
 node ../scripts/node-tools.mjs napi build --platform --release
 ```
 
-Save `example.mts` alongside `report.js`. Once the [release record](LAUNCH.md)
-confirms npm availability for your platform, the registry equivalent is
-`npm install --save-exact llmserde@0.1.0` with the import path `llmserde/report.js`.
+For the source build, save `example.mts` alongside `report.js` and change the
+example import from `llmserde/report.js` to `./report.js`.
 Run `node example.mts`. Node strips the type annotations. The callback checks
 the value at runtime.
 
 ```typescript
-import { parseWithReport } from './report.js'
+import { parseWithReport } from 'llmserde/report.js'
 
 type ForecastArgs = { location: string; days: number }
 

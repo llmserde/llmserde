@@ -2,7 +2,7 @@
 
 The [support policy](SUPPORT.md) defines evidence and promotion rules.
 The [Rust libraries](GETTING_STARTED.md#install) are on crates.io at version 0.1.0.
-[LLMSerde 0.1.0 for Python](https://pypi.org/project/llmserde/0.1.0/) is on PyPI. The main npm package is pending.
+[LLMSerde 0.1.0 for Python](https://pypi.org/project/llmserde/0.1.0/) is on PyPI. [`llmserde@0.1.0` is on npm](https://www.npmjs.com/package/llmserde/v/0.1.0).
 The Node.js release targets Linux x64 and ARM64 with glibc or musl, macOS x64 and ARM64, and Windows ARM64.
 The Windows x64 npm binary is deferred. [Build from source](GETTING_STARTED.md#typescript-infer-from-runtime-validation) on that platform.
 

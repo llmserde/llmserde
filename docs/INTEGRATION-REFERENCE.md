@@ -32,7 +32,7 @@ the `ParseConfig`/`Acceptance`/`ParseRejection` types both re-export.
 
 Install [LLMSerde 0.1.0 for Python](https://pypi.org/project/llmserde/0.1.0/) with `python -m pip install llmserde==0.1.0`
 in a [fresh virtual environment](GETTING_STARTED.md#python-compose-a-runtime-decoder).
-The main npm package is pending. [Build the Node.js addon from source](GETTING_STARTED.md#typescript-infer-from-runtime-validation).
+For Node 24, [check your platform](GETTING_STARTED.md#typescript-infer-from-runtime-validation) before running `npm install --save-exact llmserde@0.1.0`.
 Windows x64 requires a source build.
 
 The bindings expose parsing and runtime decoders, not the Rust provider codecs

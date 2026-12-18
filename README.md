@@ -5,8 +5,8 @@
 > **Rust libraries 0.1.0 are on [crates.io](https://crates.io/crates/llmserde/0.1.0).**
 > Run `cargo add 'llmserde@=0.1.0'` in a Rust project to add the parser.
 > In a fresh virtual environment, run `python -m pip install llmserde==0.1.0` for [Python](https://pypi.org/project/llmserde/0.1.0/).
-> The main npm package is pending.
-> [Build from source](https://llmserde.org/getting-started.html#typescript-infer-from-runtime-validation) for Node.js until publication.
+> [Install the Node.js package](https://llmserde.org/install.html#nodejs-and-npm) on seven targets.
+> [Build from source](https://llmserde.org/getting-started.html#typescript-infer-from-runtime-validation) for Windows x64.
 > Check [package availability](https://llmserde.org/launch.html),
 > [what a returned value guarantees](https://llmserde.org/rfcs/0004-acceptance-report.html)
 > and the [verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md).
