@@ -2,8 +2,9 @@
 
 **The five Rust libraries and CLI are on crates.io at 0.1.0.** [Try the Rust quickstart](GETTING_STARTED.md)
 or use the [source setup](CONTRIBUTING-SETUP.md). The [signed APT archive](https://llmserde.org/apt/)
-serves the CLI for amd64 Debian and Ubuntu. Python wheels and npm packages have separate
-publication checks. An install test does not certify a
+serves the CLI for amd64 Debian and Ubuntu. [LLMSerde 0.1.0 for Python is on PyPI](https://pypi.org/project/llmserde/0.1.0/).
+[Build the Node.js addon from source](GETTING_STARTED.md#typescript-infer-from-runtime-validation)
+while the main npm package is pending. An install test does not certify a
 live provider deployment.
 
 For general questions, write to [hello@llmserde.org](mailto:hello@llmserde.org).
@@ -101,7 +102,7 @@ that guard to change the order.
 | 1.2 | Hosted CI on each source revision | PASS for all seven inputs linked below. | Follow release verification separately. |
 | 1.3 | Bindings suites, recipes and packaging rehearsal | The GitHub rehearsal passed all 22 jobs. It built eight Node targets and five wheels. Installed archives passed the 18-envelope check on Linux x64, Windows x64 and macOS arm64 with Node 24 and Python 3.10 and 3.13. | Check registry installs separately. |
 | 1.4 | Review vendor drift and regenerate the corpus | PASS on 17 December 2026. The [contract check](https://github.com/llmserde/llmserde-providers/blob/main/scripts/check-vendor-contracts.py) reported no differences in its tracked fields or SDK declarations. The [generated corpus](https://github.com/llmserde/llmserde-conformance/blob/973514886744298d9b6a9f57c8152db7556fb53b/SOURCE.json) identifies the release source. | Check deployment behavior separately. |
-| 1.5 | Confirm account access for each registry | Rust owner publishing confirmed. The npm upload requires owner approval. | Verify PyPI trusted publishing before uploading wheels. |
+| 1.5 | Confirm account access for each registry | Rust packages and Python wheels are published. Seven native npm packages are public. | Resolve the Windows x64 publication block before publishing the main npm package. |
 | 1.6 | Downstream manifests select the reviewed upstream commits | The release manifests pin CLI and bindings to the launch core. | Reconcile manifests and qualify again if the release graph changes. |
 
 ## Package verification for 0.1.0
@@ -118,7 +119,21 @@ We kept all six tags unchanged. Each **archive check** below downloaded the publ
 | llmserde-typed | [3ba99f6](https://github.com/llmserde/llmserde-typed/actions/runs/50177011113) | [crates.io 0.1.0](https://crates.io/crates/llmserde-typed/0.1.0) · [archive check](https://github.com/llmserde/llmserde-typed/actions/runs/50178915634) |
 | llmserde-client | [8b93612](https://github.com/llmserde/llmserde-client/actions/runs/50177014707) | [crates.io 0.1.0](https://crates.io/crates/llmserde-client/0.1.0) · [archive check](https://github.com/llmserde/llmserde-client/actions/runs/50178920483) |
 | llmserde-cli | [69ae540](https://github.com/llmserde/llmserde-cli/actions/runs/50177020262) | [crates.io 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0) · [archive check](https://github.com/llmserde/llmserde-cli/actions/runs/50179959845) |
-| llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | PyPI and npm pending |
+| llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | [PyPI 0.1.0](https://pypi.org/project/llmserde/0.1.0/) · [wheel upload](https://github.com/llmserde/llmserde-bindings/actions/runs/50248953717) · [installation checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) · main npm package pending |
+
+The [Python quickstart](GETTING_STARTED.md#python-compose-a-runtime-decoder) uses
+the published wheels for CPython 3.10 or newer. PyPI lists Linux x86_64 and
+aarch64, macOS x86_64 and arm64, and Windows x64 wheels.
+
+The original post-upload check expected the value-only parser to accept
+`2^64 − 1`. The default policy rejects that value with `unsafe_integer`.
+We corrected the check to cover acceptance at `2^53 − 1` and rejection at
+`2^53` and `2^64 − 1`. The [repeat checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) installed the original
+PyPI wheels by SHA-256. No wheel or release tag changed.
+
+Seven of eight native npm packages are available at `0.1.0`. npm blocked publication
+of `llmserde-win32-x64-msvc`. We are holding the main `llmserde` package until
+all eight native packages are available.
 
 The provider reference decoder reported **27 pass and
 3 unsupported** across its 30 fixtures. The separate nine-case MCP boundary
@@ -141,14 +156,14 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 |---|---|---|
 | 3.1 | Check registry state before publication | All sixteen names returned 404 before initial publication, with working controls. Check each name again before upload. |
 | 3.2 | First publication of new names | The owner publishes Rust packages after checking the archives. The tag workflows for 0.1.0 verify existing bytes and never re-upload them. |
-| 3.3 | Publish in dependency order | All six Rust crates and the amd64 Debian package are published. Python and Node.js are pending. |
+| 3.3 | Publish in dependency order | All six Rust crates, the amd64 Debian package and five Python wheels are published. The main Node.js package remains pending. |
 | 3.4 | Conformance distribution | The [mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) matches the unpacked corpus. Two local builds produced SHA-256 `783254c6e3489c4a864ec6da51318795725d445ed48a9b7efad5b95b7cf79605`. The downloaded release archive matched the [tagged mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) after extraction. |
 
 ### Phase 4 — anonymous verification
 
 | Gate | Requirement | Status |
 |---|---|---|
-| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. On a clean Debian 12 amd64 system, apt-get and aptitude each installed and removed the CLI twice from the signed repository. The downloaded package matched the release checksum and the installed CLI passed all 57 checks. Python and Node.js registry installs are pending. |
+| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. On a clean Debian 12 amd64 system, apt-get and aptitude each installed and removed the CLI twice from the signed repository. The downloaded package matched the release checksum and the installed CLI passed all 57 checks. Fresh [PyPI installs](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) passed on Linux, macOS and Windows with Python 3.10 and 3.13. Installation of the main npm package remains pending. |
 | 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/b4e9355058e85a33273dc6288177420ea9ecb8d4). All 29 pages matched the export. We checked 1,115 internal links and 145 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
 | 4.3 | Confirm general and confidential mail delivery and check the advisory route from outside the organization | The owner confirms that `hello@llmserde.org` and `security@llmserde.org` are active. An external advisory test remains unverified. |
 | 4.4 | Opt-in live request and stream per priority surface, with date, model, protocol and sanitized provenance | NOT_RUN |

@@ -10,8 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Five Rust libraries are on crates.io at `0.1.0` (`llmserde-jsonschema`,
 `llmserde-providers`, `llmserde`, `llmserde-typed` and `llmserde-client`).
 The [CLI](https://crates.io/crates/llmserde-cli/0.1.0) is also published. See [installation and usage](GETTING_STARTED.md#inspect-a-cli-result).
-Publication is pending for the Python distribution `llmserde` on PyPI and
-the root package `llmserde` and its eight platform packages on npm.
+[Python wheels for 0.1.0](https://pypi.org/project/llmserde/0.1.0/) are available on PyPI.
+Seven native npm packages are public. The Windows x64 package and the main
+`llmserde` package remain pending. See the [release record](LAUNCH.md).
 The acceptance report (`acceptance-report/0.1`) and the provider corpus format
 (`v1`) have independent versions. The family MSRV is Rust 1.88.
 

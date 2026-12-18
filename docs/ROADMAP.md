@@ -2,7 +2,7 @@
 
 The [support policy](SUPPORT.md) defines evidence and promotion rules.
 The [Rust libraries](GETTING_STARTED.md#install) are on crates.io at version 0.1.0.
-PyPI and npm publication is pending. The order below guides work on integrations
+[LLMSerde 0.1.0 for Python](https://pypi.org/project/llmserde/0.1.0/) is on PyPI. The main npm package is pending. The order below guides work on integrations
 and leaves room for changes based on deployment evidence.
 
 The product remains independently usable: offline parsing first, local inference

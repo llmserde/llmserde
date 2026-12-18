@@ -45,11 +45,13 @@ needed for these parsing examples.
 below or [`llmserde`](https://crates.io/crates/llmserde/0.1.0) for the parser API.
 Use Rust 1.88 or newer. A Cargo project can use either directly.
 
-**PyPI and npm publication is pending.** For the Python and Node examples,
+**[Python wheels for 0.1.0](https://pypi.org/project/llmserde/0.1.0/) are on PyPI.** Use the
+[Python example](#python-compose-a-runtime-decoder) without a Rust toolchain.
+The main npm package is pending. For Node.js or an optional Python source build,
 start from the [sibling source checkouts](CONTRIBUTING-SETUP.md). For matching
 bindings inputs, use the revisions in
 [`llmserde-bindings/release/manifest.json`](https://github.com/llmserde/llmserde-bindings/blob/main/release/manifest.json).
-The shell commands below start in the directory containing those checkouts.
+Start source builds in the directory containing those checkouts.
 
 The [release record](LAUNCH.md) tracks package availability and installation
 checks. The report contract `acceptance-report/0.1` and provider corpus format
@@ -118,8 +120,22 @@ It is a focused reference, not a complete API inventory.
 
 ## Python: compose a runtime decoder
 
-From the [source checkouts](#install), build a local wheel in a fresh POSIX
-virtual environment with Python 3.10 or newer.
+Install [llmserde 0.1.0 from PyPI](https://pypi.org/project/llmserde/0.1.0/) in a new directory using
+CPython 3.10 or newer. In a POSIX shell, run
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install llmserde==0.1.0
+```
+
+On Windows x64, run `py -3 -m venv .venv` and then
+`.\.venv\Scripts\python.exe -m pip install llmserde==0.1.0`.
+Use `.\.venv\Scripts\python.exe example.py` to run the example on Windows.
+
+If a wheel is unavailable for your platform, you can try building one locally.
+From the [source checkouts](#install), use a fresh POSIX virtual environment
+and the Rust toolchain.
 
 ```bash
 python3 -m venv .venv
@@ -130,9 +146,7 @@ maturin build --release --locked --out "$VIRTUAL_ENV/wheels"
 python -m pip install --no-index "$VIRTUAL_ENV"/wheels/llmserde-0.1.0-*.whl
 ```
 
-Save as `example.py` and run `python example.py`. Use the registry command
-`python -m pip install llmserde==0.1.0` only after the [release record](LAUNCH.md)
-confirms PyPI availability.
+After either installation path, save the following as `example.py` and run `python example.py` in the active environment.
 
 ```python
 from dataclasses import dataclass
