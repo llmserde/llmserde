@@ -11,8 +11,9 @@ Five Rust libraries are on crates.io at `0.1.0` (`llmserde-jsonschema`,
 `llmserde-providers`, `llmserde`, `llmserde-typed` and `llmserde-client`).
 The [CLI](https://crates.io/crates/llmserde-cli/0.1.0) is also published. See [installation and usage](GETTING_STARTED.md#inspect-a-cli-result).
 [Python wheels for 0.1.0](https://pypi.org/project/llmserde/0.1.0/) are available on PyPI.
-Seven native npm packages are public. The Windows x64 package and the main
-`llmserde` package remain pending. See the [release record](LAUNCH.md).
+The main npm package is pending. Seven native npm packages are public.
+Windows x64 requires a [Node.js source build](GETTING_STARTED.md#typescript-infer-from-runtime-validation).
+See the [release record](LAUNCH.md).
 The acceptance report (`acceptance-report/0.1`) and the provider corpus format
 (`v1`) have independent versions. The family MSRV is Rust 1.88.
 

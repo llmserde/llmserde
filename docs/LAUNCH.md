@@ -3,8 +3,8 @@
 **The five Rust libraries and CLI are on crates.io at 0.1.0.** [Try the Rust quickstart](GETTING_STARTED.md)
 or use the [source setup](CONTRIBUTING-SETUP.md). The [signed APT archive](https://llmserde.org/apt/)
 serves the CLI for amd64 Debian and Ubuntu. [LLMSerde 0.1.0 for Python is on PyPI](https://pypi.org/project/llmserde/0.1.0/).
-[Build the Node.js addon from source](GETTING_STARTED.md#typescript-infer-from-runtime-validation)
-while the main npm package is pending. An install test does not certify a
+The main npm package is pending.
+[Build the Node.js addon from source](GETTING_STARTED.md#typescript-infer-from-runtime-validation) for Windows x64. An install test does not certify a
 live provider deployment.
 
 For general questions, write to [hello@llmserde.org](mailto:hello@llmserde.org).
@@ -26,8 +26,9 @@ evidence does and does not establish is indexed in
 
 ## Release identity
 
-The release tag is `v0.1.0`. The six Rust packages, Python distribution and nine
-npm packages use `0.1.0`. The wire identifier is `acceptance-report/0.1`.
+Tag `v0.1.0` identifies the six Rust packages, Python wheels and seven
+published native npm packages. The main npm package uses the separate
+`npm-root-0.1.0` tag in the bindings repository. All use version `0.1.0`. The wire identifier is `acceptance-report/0.1`.
 Published dependencies between family crates select exactly `=0.1.0`.
 The provider corpus retains its own format version, `v1`.
 The eight repositories are `llmserde`, `llmserde-providers`, `llmserde-client`,
@@ -102,7 +103,7 @@ that guard to change the order.
 | 1.2 | Hosted CI on each source revision | PASS for all seven inputs linked below. | Follow release verification separately. |
 | 1.3 | Bindings suites, recipes and packaging rehearsal | The GitHub rehearsal passed all 22 jobs. It built eight Node targets and five wheels. Installed archives passed the 18-envelope check on Linux x64, Windows x64 and macOS arm64 with Node 24 and Python 3.10 and 3.13. | Check registry installs separately. |
 | 1.4 | Review vendor drift and regenerate the corpus | PASS on 17 December 2026. The [contract check](https://github.com/llmserde/llmserde-providers/blob/main/scripts/check-vendor-contracts.py) reported no differences in its tracked fields or SDK declarations. The [generated corpus](https://github.com/llmserde/llmserde-conformance/blob/973514886744298d9b6a9f57c8152db7556fb53b/SOURCE.json) identifies the release source. | Check deployment behavior separately. |
-| 1.5 | Confirm account access for each registry | Rust packages and Python wheels are published. Seven native npm packages are public. | Resolve the Windows x64 publication block before publishing the main npm package. |
+| 1.5 | Confirm account access for each registry | Rust packages and Python wheels are published. Seven native npm packages are public. | Publish and verify the main npm package for the seven available targets. |
 | 1.6 | Downstream manifests select the reviewed upstream commits | The release manifests pin CLI and bindings to the launch core. | Reconcile manifests and qualify again if the release graph changes. |
 
 ## Package verification for 0.1.0
@@ -119,7 +120,7 @@ We kept all six tags unchanged. Each **archive check** below downloaded the publ
 | llmserde-typed | [3ba99f6](https://github.com/llmserde/llmserde-typed/actions/runs/50177011113) | [crates.io 0.1.0](https://crates.io/crates/llmserde-typed/0.1.0) · [archive check](https://github.com/llmserde/llmserde-typed/actions/runs/50178915634) |
 | llmserde-client | [8b93612](https://github.com/llmserde/llmserde-client/actions/runs/50177014707) | [crates.io 0.1.0](https://crates.io/crates/llmserde-client/0.1.0) · [archive check](https://github.com/llmserde/llmserde-client/actions/runs/50178920483) |
 | llmserde-cli | [69ae540](https://github.com/llmserde/llmserde-cli/actions/runs/50177020262) | [crates.io 0.1.0](https://crates.io/crates/llmserde-cli/0.1.0) · [archive check](https://github.com/llmserde/llmserde-cli/actions/runs/50179959845) |
-| llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | [PyPI 0.1.0](https://pypi.org/project/llmserde/0.1.0/) · [wheel upload](https://github.com/llmserde/llmserde-bindings/actions/runs/50248953717) · [installation checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) · main npm package pending |
+| llmserde-bindings | [d912933](https://github.com/llmserde/llmserde-bindings/actions/runs/50180805634) | [PyPI 0.1.0](https://pypi.org/project/llmserde/0.1.0/) · [wheel upload](https://github.com/llmserde/llmserde-bindings/actions/runs/50248953717) · [installation checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) · main npm package pending · [Node archive checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50256460451) |
 
 The [Python quickstart](GETTING_STARTED.md#python-compose-a-runtime-decoder) uses
 the published wheels for CPython 3.10 or newer. PyPI lists Linux x86_64 and
@@ -131,9 +132,15 @@ We corrected the check to cover acceptance at `2^53 − 1` and rejection at
 `2^53` and `2^64 − 1`. The [repeat checks](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) installed the original
 PyPI wheels by SHA-256. No wheel or release tag changed.
 
-Seven of eight native npm packages are available at `0.1.0`. npm blocked publication
-of `llmserde-win32-x64-msvc`. We are holding the main `llmserde` package until
-all eight native packages are available.
+The [main npm package source](https://github.com/llmserde/llmserde-bindings/tree/92d5ffbc2225a943ede0ce7d9c1c37354df7b8e3) targets
+Linux x64 and ARM64 with glibc or musl, macOS x64 and ARM64, and Windows ARM64. npm blocked
+publication of `llmserde-win32-x64-msvc`. Windows x64 is deferred for npm.
+Use the [Node.js source build](GETTING_STARTED.md#typescript-infer-from-runtime-validation) on that platform.
+
+The [`npm-root-0.1.0` workflow](https://github.com/llmserde/llmserde-bindings/actions/runs/50256460451) installed the local main
+archive on Linux x64, macOS ARM64 and Windows ARM64 with Node 24. npm selected
+and downloaded the native dependency on each host. All three checks passed
+before the workflow signed the archive. Publication of the main package is pending.
 
 The provider reference decoder reported **27 pass and
 3 unsupported** across its 30 fixtures. The separate nine-case MCP boundary
@@ -156,14 +163,14 @@ validator. The Rust MCP host recipe passed 33 offline tests.
 |---|---|---|
 | 3.1 | Check registry state before publication | All sixteen names returned 404 before initial publication, with working controls. Check each name again before upload. |
 | 3.2 | First publication of new names | The owner publishes Rust packages after checking the archives. The tag workflows for 0.1.0 verify existing bytes and never re-upload them. |
-| 3.3 | Publish in dependency order | All six Rust crates, the amd64 Debian package and five Python wheels are published. The main Node.js package remains pending. |
+| 3.3 | Publish in dependency order | All six Rust crates, the amd64 Debian package and five Python wheels are published. The main npm package is signed and awaits publication. |
 | 3.4 | Conformance distribution | The [mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) matches the unpacked corpus. Two local builds produced SHA-256 `783254c6e3489c4a864ec6da51318795725d445ed48a9b7efad5b95b7cf79605`. The downloaded release archive matched the [tagged mirror](https://github.com/llmserde/llmserde-conformance/tree/973514886744298d9b6a9f57c8152db7556fb53b) after extraction. |
 
 ### Phase 4 — anonymous verification
 
 | Gate | Requirement | Status |
 |---|---|---|
-| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. On a clean Debian 12 amd64 system, apt-get and aptitude each installed and removed the CLI twice from the signed repository. The downloaded package matched the release checksum and the installed CLI passed all 57 checks. Fresh [PyPI installs](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) passed on Linux, macOS and Windows with Python 3.10 and 3.13. Installation of the main npm package remains pending. |
+| 4.1 | Fresh consumers without sibling paths or credentials | All five libraries installed from crates.io on Linux x86_64. The 35 feature profiles passed. Core and typed matched 18 reference envelopes each on Rust 1.88 and stable. The default CLI passed 57 offline or loopback checks. The parsing-only CLI passed 11. On a clean Debian 12 amd64 system, apt-get and aptitude each installed and removed the CLI twice from the signed repository. The downloaded package matched the release checksum and the installed CLI passed all 57 checks. Fresh [PyPI installs](https://github.com/llmserde/llmserde-bindings/actions/runs/50251596816) passed on Linux, macOS and Windows with Python 3.10 and 3.13. A public install of the main npm package remains pending. |
 | 4.2 | Site served over HTTPS at llmserde.org; navigation, RFC, source and install links work anonymously | PASS on 17 December 2026 for the [public site export](https://github.com/llmserde/llmserde.github.io/tree/b4e9355058e85a33273dc6288177420ea9ecb8d4). All 29 pages matched the export. We checked 1,115 internal links and 145 distinct project links, including pinned source files. Registry installs remain separate under 4.1. |
 | 4.3 | Confirm general and confidential mail delivery and check the advisory route from outside the organization | The owner confirms that `hello@llmserde.org` and `security@llmserde.org` are active. An external advisory test remains unverified. |
 | 4.4 | Opt-in live request and stream per priority surface, with date, model, protocol and sanitized provenance | NOT_RUN |
