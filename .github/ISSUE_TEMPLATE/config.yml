@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/llmserde/llmserde/blob/main/SECURITY.md#reporting-a-vulnerability
+    about: Email security@llmserde.org for suspected vulnerabilities. Keep sensitive details out of public issues.

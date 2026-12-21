@@ -1,0 +1,27 @@
+name: RFC feedback
+description: Suggest a change or clarify a guarantee in the LLMSerde contract.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Link the relevant [RFC](https://github.com/llmserde/llmserde/tree/main/docs/rfcs).
+        Use synthetic data. [Report vulnerabilities privately](https://github.com/llmserde/llmserde/blob/main/SECURITY.md#reporting-a-vulnerability).
+  - type: input
+    id: section
+    attributes:
+      label: RFC number, section or proposed topic
+      placeholder: "RFC 0004, acceptance-report/0.1"
+    validations:
+      required: true
+  - type: textarea
+    id: usecase
+    attributes:
+      label: Which decision is hard to make with the current contract?
+      description: Give a concrete example and explain what the caller needs to know.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would clarify or improve the contract?
+      description: Consider how older clients, language bindings and fixtures would handle the change.

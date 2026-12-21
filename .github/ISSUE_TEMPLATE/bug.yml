@@ -1,0 +1,30 @@
+name: Bug report
+description: Help us reproduce an unexpected result from a parser, codec, client, or binding.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use synthetic data and remove credentials and private prompts.
+        For suspected vulnerabilities, including panics on untrusted input or bypassed limits,
+        [report privately](https://github.com/llmserde/llmserde/blob/main/SECURITY.md#reporting-a-vulnerability).
+  - type: input
+    id: environment
+    attributes:
+      label: Package, version, runtime and operating system
+      placeholder: llmserde 0.1.0, Rust 1.88, Linux x86_64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce this?
+      description: Share a minimal example with synthetic input, a schema or target type, and any options you set.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect and what happened?
+      description: Include the relevant check or rejection code from the report if available.
+    validations:
+      required: true
