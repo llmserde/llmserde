@@ -1,39 +1,62 @@
-# llmserde
+# LLMSerde
 
-**Turn LLM output into typed values with inspectable acceptance evidence.**
+LLMSerde parses untrusted LLM output into typed objects with an audit report.
 
-> **Rust libraries 0.1.0 are on [crates.io](https://crates.io/crates/llmserde/0.1.0).**
-> Run `cargo add 'llmserde@=0.1.0'` in a Rust project to add the parser.
-> In a fresh virtual environment, run `python -m pip install llmserde==0.1.0` for [Python](https://pypi.org/project/llmserde/0.1.0/).
-> [Install the Node.js package](https://llmserde.org/install.html#nodejs-and-npm) on seven targets.
-> [Build from source](https://llmserde.org/getting-started.html#typescript-infer-from-runtime-validation) for Windows x64.
-> Check [package availability](https://llmserde.org/launch.html),
-> [what a returned value guarantees](https://llmserde.org/rfcs/0004-acceptance-report.html)
-> and the [verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md).
+## Install
 
-LLMs wrap JSON in markdown fences, add `// comments`, leave trailing commas,
-emit UTF-8 BOMs, or truncate mid-stream. `llmserde` handles all of that so
-your code can use one parser. Recovery requires explicit opt-in; the report
-distinguishes its observations from transformations it cannot yet observe.
+Choose the command for your project. Rust also offers provider codecs and HTTP
+transport in separate crates. Python and Node.js support local parsing and
+runtime validation.
+
+**Rust** · [crates.io](https://crates.io/crates/llmserde/0.1.0)
+
+```sh
+cargo add 'llmserde@=0.1.0'
+```
+
+For the optional [typed API](https://docs.rs/llmserde-typed/0.1.0/llmserde_typed/),
+install `llmserde-typed` and import it as `llmserde_typed`.
+
+```sh
+cargo add 'llmserde-typed@=0.1.0'
+```
+
+**Python** · [PyPI](https://pypi.org/project/llmserde/0.1.0/) · Use a virtual environment.
+
+```sh
+python -m pip install llmserde==0.1.0
+```
+
+**Node.js** · [npm](https://www.npmjs.com/package/llmserde) · [Supported platforms](https://llmserde.org/install.html#nodejs-and-npm)
+
+```sh
+npm install --save-exact llmserde@0.1.0
+```
+
+## Try the Rust parser
+
+With `llmserde` installed, save this as `src/main.rs` and run `cargo run`.
 
 ```rust
 use llmserde::{parse_with_report, ParseConfig};
-use serde::Deserialize;
 
-#[derive(Deserialize)]
-struct Action { tool: String, args: Vec<String> }
-
-let messy = r#"Sure! Here you go:
-```json
-{"tool": "read_file", "args": ["src/lib.rs",],}
-```"#;
-
-let accepted = parse_with_report::<Action>(messy, ParseConfig::new())?;
-assert_eq!(accepted.value.tool, "read_file");
-assert_eq!(accepted.report.checks["deserialization"], "passed");
-assert_eq!(accepted.report.preservation["status"], "unknown");
-# Ok::<(), Box<llmserde::ParseRejection>>(())
+fn main() {
+    let output = "Scores [8, 9,]";
+    let parsed = parse_with_report::<Vec<u8>>(output, ParseConfig::new()).unwrap();
+    assert_eq!(parsed.value, vec![8, 9]);
+    assert_eq!(parsed.report.checks["deserialization"], "passed");
+    println!("{:?}", parsed.value);
+}
 ```
+
+The check records that the array decoded as a vector of bytes. Your
+application still decides whether these scores are valid.
+
+[Language quickstarts](https://llmserde.org/getting-started.html) ·
+[Report contract](https://llmserde.org/rfcs/0004-acceptance-report.html) ·
+[Verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md)
+
+## Scope
 
 No HTTP client. No async. No opinions on how you call your LLM.
 
