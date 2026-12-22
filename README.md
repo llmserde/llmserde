@@ -2,11 +2,18 @@
 
 LLMSerde parses untrusted LLM output into typed objects with an audit report.
 
+[Try a reply in the browser](https://llmserde.org/#try) ·
+[Language quickstarts](https://llmserde.org/getting-started.html) ·
+[Report contract](https://llmserde.org/rfcs/0004-acceptance-report.html)
+
+Pass the original reply from your SDK to the parser. You get a value or a
+rejection, plus a report showing which JSON the parser selected, what changed
+and which checks ran. Your application decides whether to act on the result.
+
 ## Install
 
-Choose the command for your project. Rust also offers provider codecs and HTTP
-transport in separate crates. Python and Node.js support local parsing and
-runtime validation.
+Choose one package. Both Rust entry points use the same parser and Serde
+types. Python and Node.js accept a runtime decoder for application types.
 
 **Rust** · [crates.io](https://crates.io/crates/llmserde/0.1.0)
 
@@ -14,8 +21,10 @@ runtime validation.
 cargo add 'llmserde@=0.1.0'
 ```
 
-For the optional [typed API](https://docs.rs/llmserde-typed/0.1.0/llmserde_typed/),
-install `llmserde-typed` and import it as `llmserde_typed`.
+Use `llmserde` for `parse_with_report`, low-level extraction or server-sent
+events (SSE). For a smaller API with `from_llm_with_report` and the `FromLlm`
+trait, install [llmserde-typed](https://docs.rs/llmserde-typed/0.1.0/llmserde_typed/)
+instead. Import it as `llmserde_typed`.
 
 ```sh
 cargo add 'llmserde-typed@=0.1.0'
@@ -35,76 +44,70 @@ npm install --save-exact llmserde@0.1.0
 
 ## Try the Rust parser
 
-With `llmserde` installed, save this as `src/main.rs` and run `cargo run`.
+With the core `llmserde` crate installed, save this as `src/main.rs` and run
+`cargo run`. The input is the [document tagger reply](https://llmserde.org/#try).
 
 ```rust
 use llmserde::{parse_with_report, ParseConfig};
+use std::collections::BTreeMap;
 
 fn main() {
-    let output = "Scores [8, 9,]";
-    let parsed = parse_with_report::<Vec<u8>>(output, ParseConfig::new()).unwrap();
-    assert_eq!(parsed.value, vec![8, 9]);
-    assert_eq!(parsed.report.checks["deserialization"], "passed");
-    println!("{:?}", parsed.value);
+    let reply = "Suggested tags:\n{\"tags\":[\"rust\",\"json\"],}";
+    type TagLists = BTreeMap<String, Vec<String>>;
+    let parsed = parse_with_report::<TagLists>(reply, ParseConfig::new()).unwrap();
+    assert_eq!(parsed.value["tags"], ["rust", "json"]);
+    println!("{}", parsed.report.checks["original_syntax"]);
+    println!("{}", parsed.report.transformations["operations"]);
 }
 ```
 
-The check records that the array decoded as a vector of bytes. Your
-application still decides whether these scores are valid.
+Remove the trailing comma and rerun. The tags stay the same. The
+`original_syntax` check changes from `failed` to `passed`.
+Both inputs record `extract_candidate` for the text selected after the prose.
+Only the first records `syntax_normalization`.
 
-[Language quickstarts](https://llmserde.org/getting-started.html) ·
-[Report contract](https://llmserde.org/rfcs/0004-acceptance-report.html) ·
-[Verification evidence](https://github.com/llmserde/llmserde/blob/main/docs/ACCEPTANCE-VERIFICATION.md)
+The map checks that each value is a list of strings. Use a struct with a
+required `tags` field if missing tags should fail deserialization. The example
+unwraps a fixed reply. [Handle both outcomes](#error-handling) for real input.
 
 ## Scope
 
-No HTTP client. No async. No opinions on how you call your LLM.
-
-`llmserde` owns two things only:
-
-1. JSON sanitization, and opt-in truncation repair.
-2. SSE protocol parsing and event assembly.
-
-Provider-aware streaming semantics, canonical chat types, and provider
-normalization live in `llmserde-providers`.
+The core parses replies into Serde types, reports acceptance decisions and
+assembles SSE events. Its default build includes no provider code or HTTP client.
 
 ## Scope boundaries
 
-`llmserde` intentionally does **not** own:
-
-- HTTP clients, auth, or request signing
-- provider-specific stream semantics such as `[DONE]`
-- retries beyond protocol-shaped SSE reconnect policy
-- heartbeat/liveness detection
-- transcript persistence, resume-time repair, or UI stream state
+[Provider features](#cargo-features) re-export adapters and schema helpers
+from companion crates. The adapters interpret provider-specific events such as
+`[DONE]`. [llmserde-client](https://github.com/llmserde/llmserde-client)
+handles HTTP. Keep retries, conversation state, application rules and permission
+to act in your application.
 
 ## How it works
 
-Three stages, borrowing input where possible. Candidate discovery, top-level
-reduction and source ordering are linear in the input and candidate counts:
-
-| Stage | What it does |
+| Stage | What happens by default |
 |---|---|
-| **Extract** | Locate JSON inside fences, delimiters, or raw prose. One linear, comment-aware pass records every balanced region; fences are collected in a single forward pass. |
-| **Normalize** | Strip `//` and `/* */` comments, trailing commas and BOM. Preserve valid JSON whitespace, including CRLF. Single-pass lazy copy — clean JSON returns `Cow::Borrowed` with **zero allocation**. |
-| **Parse** | Select once; reject ambiguity, duplicate keys and unsafe integers before conversion. JSON5 requires explicit configuration. |
+| Select | Find candidates in prose, Markdown fences or bare JSON. Reject competing candidates before checking their types. |
+| Normalize | Remove comments, trailing commas and a byte order mark outside strings. Preserve JSON whitespace, including CRLF. Unchanged text can be borrowed. |
+| Decode | Reject duplicate keys and integers outside ±(2⁵³ − 1). Deserialize the selected value with Serde. A type mismatch ends the attempt. |
 
-Handles: markdown fences · trailing commas · line & block comments · prose wrappers ·
-multiple JSON blocks · BOM/CRLF · nested fences · top-level arrays.
-Truncated streams are handled too, but only when you ask — see **Approximations** below.
+In 0.1.0, `was_extracted` specifically records a Markdown fence.
+`transformations.operations` lists extraction from surrounding text and syntax
+changes. `was_repaired` tracks opt-in [truncation repair](#approximations).
 
 ## Configuration
 
 ```rust
-use llmserde::{JsonSanitizer, ParseConfig, CandidateSelection};
+use llmserde::{CandidateSelection, JsonSanitizer, ParseConfig};
 
-// Pick the last JSON block (useful for chain-of-thought outputs)
+// Use Last only when the protocol explicitly gives the last object priority.
+let raw = r#"{"draft":true} {"draft":false}"#;
 let config = ParseConfig::new()
     .with_candidate_selection(CandidateSelection::Last);
 let sanitizer = JsonSanitizer::with_config(config);
 
-let normalized = sanitizer.extract_json(raw)?;
-# Ok::<(), llmserde::SanitizeError>(())
+let normalized = sanitizer.extract_json(raw).unwrap();
+assert_eq!(normalized, r#"{"draft":false}"#);
 ```
 
 For confidential input, use `ParseConfig::new().with_error_input_capture(false)`.
@@ -114,7 +117,7 @@ The default retains the bounded diagnostic snapshot.
 
 ## Streaming
 
-Parse protocol-level SSE fields and assemble spec-shaped events:
+Feed chunks to the frame parser and collect complete SSE events.
 
 ```rust
 use llmserde::{SseEventAssembler, SseFrameParser};
@@ -132,10 +135,9 @@ parser.drain_assembled(&mut assembler, |event| {
 assert_eq!(events.len(), 1);
 assert_eq!(events[0].event_type.as_deref(), Some("message_start"));
 assert_eq!(events[0].data, "{\"type\":\"message_start\"}");
-# Ok::<(), Box<dyn std::error::Error>>(())
 ```
 
-The recommended end-to-end streaming stack is:
+A streaming client can pass the assembled events to a provider decoder.
 
 ```text
 HTTP / socket bytes
@@ -151,12 +153,11 @@ semantics and other provider behaviour belong to `llmserde-providers`, not to
 the core SSE parser.
 
 ```rust
-use llmserde::{is_json_complete, find_incomplete_reason, repair_truncated_json};
+use llmserde::{is_json_complete, repair_truncated_json};
 
 assert!(!is_json_complete(r#"{"key": "val"#));
-if let Some(repaired) = repair_truncated_json(r#"{"key": "val"#) {
-    // → {"key": "val"}
-}
+let repaired = repair_truncated_json(r#"{"key": "val"#).unwrap();
+assert_eq!(repaired, r#"{"key": "val"}"#);
 ```
 
 ## Low-level fragment discovery
@@ -173,14 +174,15 @@ assert_eq!(all.len(), 2);
 
 ## Error handling
 
+With `serde_json = "1"` in your dependencies, serialize either result as JSON.
+
 ```rust
 use llmserde::{parse_with_report, ParseConfig};
 
 match parse_with_report::<serde_json::Value>("not json at all", ParseConfig::new()) {
-    Ok(accepted) => println!("{}", serde_json::to_string(&accepted)?),
-    Err(rejected) => eprintln!("{}", serde_json::to_string(&rejected)?),
+    Ok(accepted) => println!("{}", serde_json::to_string(&accepted).unwrap()),
+    Err(rejected) => eprintln!("{}", serde_json::to_string(&rejected).unwrap()),
 }
-# Ok::<(), serde_json::Error>(())
 ```
 
 Value-only helpers such as `parse_llm_json` deliberately discard acceptance
@@ -203,9 +205,8 @@ written to your logs by default.
 
 ## Provider adapters
 
-Provider adapters live in [`llmserde-providers`](https://github.com/llmserde/llmserde-providers) and are available through feature flags:
-
-Recommended parsing-only consumer (save as `Cargo.toml`):
+For a parsing-only consumer with Serde derive support, save the following as
+`Cargo.toml`. Provider features are optional.
 
 ```toml
 [package]
@@ -222,33 +223,29 @@ serde_json = "1"
 This manifest uses the published parser and Serde's derive macros. For
 development across repositories, see the [source setup](#working-on-the-family-locally).
 
-Alternative dependency selection: OpenAI conversion.
+For OpenAI conversion, use this dependency instead.
 
 ```toml
 [dependencies]
 llmserde = { version = "=0.1.0", features = ["openai"] }
 ```
 
-Alternative dependency selection: all providers and schema generation.
+For all five Chat groups and schema generation, use the following.
 
 ```toml
 [dependencies]
 llmserde = { version = "=0.1.0", features = ["all-providers", "schema"] }
 ```
 
-Surfaced modules/backends in 0.1.0: OpenAI, Anthropic, Google Gemini, Mistral,
-Ollama, and the llama.cpp and vLLM Chat compatibility modules. The vLLM adapter
-maps native reasoning fields in the provider layer; HTTP remains in the
-optional client. Other OpenAI-compatible endpoints can reuse the OpenAI
-surface where their contracts match; a configurable URL is not a guarantee
-of every host's features. See [provider support](docs/SUPPORT.md).
-
-See [llmserde-providers](https://github.com/llmserde/llmserde-providers) for the full provider matrix, tool calling, streaming, and OpenAI-compatible gateway docs.
+The [provider support guide](docs/SUPPORT.md) lists which features have
+been checked for each endpoint. OpenAI-compatible servers vary in their
+handling of tools and streams. See [llmserde-providers](https://github.com/llmserde/llmserde-providers)
+for the adapters and wire formats.
 
 ## Cargo features
 
-Alternative dependency selection: optional JSON5 support (also requires explicit
-`ParseConfig` opt-in). Replace the dependency entry; do not append duplicate keys.
+For JSON5 syntax, replace the dependency entry as follows and enable
+`ParseConfig::new().with_json5_fallback(true)` on your parser.
 
 ```toml
 [dependencies]
@@ -267,26 +264,19 @@ llmserde = { version = "=0.1.0", features = ["json5"] }
 | `json5` | Makes explicitly configured JSON5 syntax parsing available; default remains off |
 | `trace-payloads` | Log raw and normalized model output at `TRACE` |
 
-These optional features are a compatibility facade over `llmserde-providers`,
-not a list of every server. Native Responses is enabled directly on the provider
-or client crate with `openai-responses`; core's `all-providers` selects only the
-five Chat groups above. Each group is opt-in without enabling provider defaults.
+Provider and schema features re-export code from `llmserde-providers`.
+For native Responses, enable `openai-responses` directly on the provider
+or client crate. The core’s `all-providers` enables the five Chat groups.
 
-There are **no default features**: a sanitizer-only dependant compiles no
-provider code. Enable the providers you actually call.
-
-MSRV: **1.88**
+The minimum supported Rust version is **1.88**.
 
 ## When to use llmserde
 
 | Situation | Recommendation |
 |---|---|
-| Input is always valid JSON, one provider | `serde_json` is enough |
-| LLM output has fences, comments, trailing commas | `parse_with_report` |
-| Multiple backends, mostly OpenAI-compatible | One canonical `ChatRequest` via `llmserde-providers` |
-| Backend exposes recurring extras beyond `ChatRequest::extra` | Typed compatibility module |
-
-`llmserde` is unnecessary when you only talk to one provider, only consume valid JSON, and per-provider DTO maintenance is acceptable.
+| One JSON document, existing decoder and validation meet your needs | Keep using `serde_json` |
+| Fenced JSON, surrounding prose, ambiguous replies or a need to inspect changes | `llmserde::parse_with_report` |
+| Shared request types across providers | `llmserde-providers::types::ChatRequest` |
 
 ## Approximations
 
@@ -310,13 +300,12 @@ let sanitizer = JsonSanitizer::with_config(
         .with_repair_truncated(true),
 );
 
-let outcome = sanitizer.parse_with_outcome::<serde_json::Value>(r#"{"key": "val"#)?;
+let outcome = sanitizer.parse_with_outcome::<serde_json::Value>(r#"{"key": "val"#).unwrap();
 assert!(outcome.was_repaired);
-# Ok::<(), llmserde::SanitizeError>(())
 ```
 
-With both off — the default — anything that cannot be parsed exactly returns
-`SanitizeError::ExtractionFailed` rather than an approximation.
+With both options off, an incomplete object such as the one above returns
+`SanitizeError::ExtractionFailed`. Ordinary syntax normalization still applies.
 
 ## Known limitations
 
@@ -348,14 +337,18 @@ See [ARCHITECTURE.md](docs/ARCHITECTURE.md) for the rationale behind the split.
   policy, one accepted example and one explained rejection.
 - [What a returned value guarantees](docs/rfcs/0004-acceptance-report.md) and
   [scope and limits of guarantees](docs/SCHEMA-GUARANTEES.md).
-- [Reproduce the evidence](docs/REPRODUCE.md) — every evidence claim as a
-  command you can run.
+- [Verification evidence](docs/ACCEPTANCE-VERIFICATION.md) and
+  [steps to reproduce it](docs/REPRODUCE.md).
 - [Provider support](docs/SUPPORT.md) · [Roadmap](docs/ROADMAP.md) ·
   [Benchmarks](docs/BENCHMARKS.md) · [Changelog](docs/CHANGELOG.md)
 
 ## Contributing and security
 
-Patches, fixtures and provider reports are welcome — see
+[Report a surprising parser decision](https://github.com/llmserde/llmserde/issues/new?template=bug.yml)
+with a small synthetic reply, your version and the expected and observed behavior.
+A browser test file contains the raw reply. Keep personal or confidential data private.
+
+For patches, fixtures and provider reports, see
 [CONTRIBUTING.md](CONTRIBUTING.md) and, for the local sibling checkout layout,
 [CONTRIBUTING-SETUP.md](docs/CONTRIBUTING-SETUP.md). Design changes to the
 public API, the approximation policy or the threat model go through an
@@ -365,12 +358,13 @@ public API, the approximation policy or the threat model go through an
 
 ### Working on the family locally
 
-The crates depend on each other through sibling `path` dependencies, so clone
-them next to one another:
+For core development, clone these three repositories side by side so Cargo
+can resolve local `path` dependencies. See [the full family layout](CONTRIBUTING.md#the-family-layout)
+for work spanning more components.
 
 ```bash
 mkdir llmserde-family && cd llmserde-family
-for repo in llmserde llmserde-providers llmserde-jsonschema llmserde-typed llmserde-client llmserde-cli llmserde-bindings; do
+for repo in llmserde llmserde-providers llmserde-jsonschema; do
   git clone "https://github.com/llmserde/$repo.git"
 done
 cd llmserde && cargo test --all-features

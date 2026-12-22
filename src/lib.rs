@@ -3,33 +3,24 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 //! # llmserde
 //!
-//! **Parse model output into your Rust types, with explicit acceptance evidence.**
+//! Parse a model reply into a Serde type. [`parse_with_report`] records the
+//! selected byte range, syntax changes and checks that ran. Your application still
+//! owns schema validation, factual checks and authorization.
 //!
-//! LLMs don't always return clean JSON. They wrap it in markdown fences, add
-//! `// comments`, leave trailing commas, emit UTF-8 BOMs, or truncate mid-stream.
-//! `llmserde` supplies explicit parsing policies and separate, opt-in truncation
-//! recovery. Deserialization is not factual verification or automatic JSON Schema
-//! or application-rule validation.
+//! [Try a reply in the browser](https://llmserde.org/#try).
 //!
 //! ## Design
 //!
-//! The sanitization pipeline runs in **three stages**. Candidate discovery,
-//! reduction, and source ordering are linear in the configured input ceiling:
+//! 1. **Select** a JSON candidate from the reply. The default policy rejects
+//!    competing candidates before checking the target type.
+//! 2. **Normalize** comments, trailing commas and a byte order mark outside
+//!    strings. [`normalize`] preserves JSON whitespace, including CRLF, and
+//!    can borrow unchanged input.
+//! 3. **Decode** with Serde after checking duplicate keys and numeric limits.
+//!    JSON5 syntax requires both the `json5` feature and explicit configuration.
 //!
-//! 1. **Extract** — discover source candidates and refuse ambiguity by default,
-//!    using fenced scalar roots and balanced-delimiter
-//!    detection. Depth-limited to prevent stack exhaustion. The scanner breaks
-//!    immediately on incomplete input to avoid O(n²) re-scanning.
-//!
-//! 2. **Normalize** — strip `//` line comments, `/* block */` comments, trailing
-//!    commas, and CRLF/BOM artifacts. Uses a single-pass lazy-copy algorithm:
-//!    the input is scanned byte-by-byte tracking string/escape context, and an
-//!    output buffer is only allocated at the first byte that actually changes.
-//!    Clean JSON (the common case) returns `Cow::Borrowed` with **zero heap
-//!    allocation**.
-//!
-//! 3. **Parse** — deserialize via `serde_json`, with an optional `json5` fallback
-//!    for unquoted keys, hex literals, and other non-strict constructs.
+//! Truncation repair and nested salvage are independent opt-ins. The report
+//! identifies recovered results so callers can handle them separately.
 //!
 //! ## Companion crates
 //!
@@ -58,23 +49,20 @@
 //! ## Quick start
 //!
 //! ```rust
-//! use llmserde::parse_llm_json;
+//! use llmserde::{parse_with_report, ParseConfig};
 //! use serde::Deserialize;
 //!
-//! #[derive(Debug, Deserialize, PartialEq)]
-//! struct Action {
-//!     tool: String,
-//!     args: Vec<String>,
+//! #[derive(Deserialize)]
+//! struct Document {
+//!     tags: Vec<String>,
 //! }
 //!
-//! let raw = r#"Sure:
-//! ```json
-//! {"tool":"read_file","args":["Cargo.toml",],}
-//! ```"#;
-//!
-//! let action: Action = parse_llm_json(raw)?;
-//! assert_eq!(action.tool, "read_file");
-//! # Ok::<(), llmserde::SanitizeError>(())
+//! let reply = r#"Suggested tags:
+//! {"tags":["rust","json"],}"#;
+//! let accepted = parse_with_report::<Document>(reply, ParseConfig::new()).unwrap();
+//! assert_eq!(accepted.value.tags, ["rust", "json"]);
+//! assert_eq!(accepted.report.checks["original_syntax"], "failed");
+//! assert_eq!(accepted.report.checks["deserialization"], "passed");
 //! ```
 //!
 //! ## SSE streaming
@@ -119,8 +107,7 @@ pub use sanitize::{
     DEFAULT_MAX_BUFFER_BYTES, DEFAULT_MAX_EVENT_BYTES,
 };
 
-/// Normalize candidate JSON by removing comments, trailing commas, and
-/// normalizing line endings.
+/// Remove comments and trailing commas while preserving JSON whitespace.
 ///
 /// Returns `Cow::Borrowed` when the input needs no modification (the common
 /// case for well-formed JSON), avoiding any heap allocation.

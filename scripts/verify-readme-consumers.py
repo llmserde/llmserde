@@ -1,35 +1,112 @@
-#!/usr/bin/env python3
-"""Execute each README Cargo alternative in an isolated consumer.
+"""Run the README Rust examples with each Cargo alternative, using local sources."""
 
-Source-tree check: patches use the specified family, not public registries.
-"""
-import argparse,json,re,subprocess,tempfile,tomllib
+import argparse
+import json
+import re
+import subprocess
+import tempfile
+import tomllib
 from pathlib import Path
-root=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('--family',type=Path,default=root.parent);p.add_argument('--target-dir',type=Path,required=True);a=p.parse_args()
-blocks=re.findall(r'```toml\n(.*?)\n```', (root/'README.md').read_text(),re.S)
-code='''use llmserde::{parse_with_report, ParseConfig};
+
+ROOT = Path(__file__).resolve().parents[1]
+FAMILY = ("llmserde", "llmserde-providers", "llmserde-jsonschema")
+
+
+def manifest(block, family):
+    package = tomllib.loads(block)
+    dependencies = package["dependencies"]
+    if "package" not in package:
+        block = (
+            '[package]\nname = "readme-consumer"\nversion = "0.0.0"\nedition = "2021"\n'
+            + block
+        )
+    # The short alternatives replace just the llmserde dependency.
+    if "serde" not in dependencies:
+        block += '\nserde = { version = "1", features = ["derive"] }'
+    if "serde_json" not in dependencies:
+        block += '\nserde_json = "1"'
+    patches = [
+        f"{name} = {{ path = {json.dumps(str(family / name))} }}" for name in FAMILY
+    ]
+    return block + "\n\n[patch.crates-io]\n" + "\n".join(patches) + "\n"
+
+
+# Exercise derived types and rejection under every combination of features.
+CONTROLS = r"""
+use llmserde::{parse_with_report, ParseConfig};
 use serde::Deserialize;
-#[derive(Deserialize)] struct Action { tool: String, args: Vec<String> }
-fn main() {
- let accepted = parse_with_report::<Action>(r#"Here: {"tool":"read_file","args":["src/lib.rs",],}"#, ParseConfig::new()).unwrap();
- assert_eq!(accepted.value.tool,"read_file"); assert_eq!(accepted.value.args,vec!["src/lib.rs"]);
- assert_eq!(accepted.report.checks["deserialization"],"passed");
- assert_eq!(accepted.report.preservation["status"],"unknown");
- assert!(parse_with_report::<serde_json::Value>(r#"{"city":"Paris"} {"city":"Rome"}"#,ParseConfig::new()).is_err());
- match parse_with_report::<serde_json::Value>("not json at all",ParseConfig::new()) {
-  Ok(value)=>{serde_json::to_string(&value).unwrap();}, Err(error)=>{serde_json::to_string(&error).unwrap();}
- }
+
+#[derive(Deserialize)]
+struct Action { tool: String, args: Vec<String> }
+
+pub fn run() {
+    let reply = r#"Here: {"tool":"read_file","args":["src/lib.rs",],}"#;
+    let accepted = parse_with_report::<Action>(reply, ParseConfig::new()).unwrap();
+    assert_eq!(accepted.value.tool, "read_file");
+    assert_eq!(accepted.value.args, ["src/lib.rs"]);
+    assert_eq!(accepted.report.checks["deserialization"], "passed");
+    assert_eq!(accepted.report.preservation["status"], "unknown");
+    let ambiguous = r#"{"city":"Paris"} {"city":"Rome"}"#;
+    assert!(parse_with_report::<serde_json::Value>(ambiguous, ParseConfig::new()).is_err());
 }
-'''
-with tempfile.TemporaryDirectory(prefix='llmserde-readme-') as tmp:
- for index,block in enumerate(blocks):
-  parsed=tomllib.loads(block); assert len(parsed['dependencies'])>=1
-  path=Path(tmp)/str(index);(path/'src').mkdir(parents=True)
-  if 'package' not in parsed:block='[package]\nname="readme-consumer"\nversion="0.0.0"\nedition="2021"\n'+block
-  for dependency,line in [('serde','serde = {version="1",features=["derive"]}'),('serde_json','serde_json="1"')]:
-   if dependency not in parsed['dependencies']:block+='\n'+line+'\n'
-  block+='\n[patch.crates-io]\n'+''.join(f'{name}={{path={json.dumps(str((a.family/name).resolve()))}}}\n' for name in ['llmserde','llmserde-providers','llmserde-jsonschema'])
-  (path/'Cargo.toml').write_text(block);(path/'src/main.rs').write_text(code)
-  subprocess.run(['cargo','run','--offline','--quiet','--manifest-path',str(path/'Cargo.toml'),'--target-dir',str(a.target_dir.resolve())],check=True)
-print(f'PASS {len(blocks)} independent README manifests and report/rejection examples; source patches, not registry verification')
+"""
+
+
+def program(snippets):
+    # Keep each snippet in its own scope so it cannot use imports from another.
+    quickstart, *examples = snippets
+    if "fn main()" not in quickstart:
+        raise ValueError("the Rust quickstart needs a main function")
+    blocks = "\n".join("{\n" + example + "\n}" for example in examples)
+    return f"""
+mod check {{
+{CONTROLS}
+}}
+
+fn main() {{
+    check::run();
+    {{
+        {quickstart}
+        main();
+    }}
+    {blocks}
+}}
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--family", type=Path, default=ROOT.parent)
+    parser.add_argument("--target-dir", type=Path, required=True)
+    args = parser.parse_args()
+    readme = (ROOT / "README.md").read_text()
+    manifests = re.findall(r"^```toml\n(.*?)\n```$", readme, re.DOTALL | re.MULTILINE)
+    snippets = re.findall(r"^```rust\n(.*?)\n```$", readme, re.DOTALL | re.MULTILINE)
+    if not manifests or not snippets:
+        raise ValueError("missing Cargo or Rust examples in README")
+    code = program(snippets)
+    with tempfile.TemporaryDirectory(prefix="llmserde-readme-") as work:
+        for index, block in enumerate(manifests):
+            path = Path(work) / str(index)
+            (path / "src").mkdir(parents=True)
+            (path / "Cargo.toml").write_text(manifest(block, args.family.resolve()))
+            (path / "src/main.rs").write_text(code)
+            subprocess.run(
+                [
+                    "cargo",
+                    "run",
+                    "--offline",
+                    "--quiet",
+                    "--target-dir",
+                    str(args.target_dir.resolve()),
+                ],
+                cwd=path,
+                check=True,
+            )
+    print(
+        f"Passed {len(snippets)} Rust examples across {len(manifests)} README manifests"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,24 +1,36 @@
 # Contributing
 
-Thanks for considering a contribution.
-
 ## Start with the smallest contribution
 
-- **Report a behavior:** include a small redacted input, expected and actual
-  result, exact version, and source/provenance. No build or paid model account
-  is required. Report privately through SECURITY.md when it concerns security.
-- **Docs or protocol fixture:** edit the owning repository only. For provider
-  cases, author in `llmserde-providers/conformance`, not the generated mirror.
-  Run `python3 scripts/build-conformance-index.py --check`,
-  `python3 conformance/examples/replay.py` and `python3 scripts/test_replay.py`
-  from providers. These offline fixture checks need Python, not Rust or siblings.
-  The llmserde.org website — its pages, renderer and published HTML — lives in
-  [`llmserde/llmserde.github.io`](https://github.com/llmserde/llmserde.github.io);
-  its README has the build, export and test loop. Documentation and RFCs stay
-  here, and that repository renders them from a pinned commit of this one.
-- **Implementation:** use the component's CONTRIBUTING/README and its declared
-  sibling dependencies. The full layout below is for coordinated Rust-family
-  work, not a prerequisite for reporting behavior or correcting a sentence.
+### Reproduce a parser decision
+
+Try a small synthetic reply in the [browser parser](https://llmserde.org/#try).
+[Open an issue](https://github.com/llmserde/llmserde/issues/new?template=bug.yml)
+with the exact text, parser version, options, expected decision and observed
+check or error code. If you used a decoder, include the target type. A second
+input that changes just one thing helps isolate the behavior.
+
+**Save test includes the raw reply.** Only share examples you created for
+public use. [Report suspected vulnerabilities privately](SECURITY.md).
+
+### Fix docs or contribute a provider case
+
+Edit site pages in [llmserde.github.io](https://github.com/llmserde/llmserde.github.io).
+The site renders documentation and RFCs from a pinned commit of this repository.
+
+Author protocol cases in
+[llmserde-providers/conformance](https://github.com/llmserde/llmserde-providers/tree/main/conformance).
+The standalone conformance repository is a generated mirror. Run these offline
+checks from the providers repository with Python.
+
+```bash
+python3 scripts/build-conformance-index.py --check
+python3 conformance/examples/replay.py
+python3 scripts/test_replay.py
+```
+
+For implementation work, start with the component's README and its declared
+sibling dependencies. The full layout below is for coordinated Rust changes.
 
 Maintainers listed in `.github/CODEOWNERS` review contributions. A useful first
 PR fixes one documented mismatch or adds one independently specified fixture
@@ -45,7 +57,7 @@ other in the descriptions.
 
 ## What CI enforces
 
-Run these before opening a PR:
+For Rust changes, run the checks below from the core repository.
 
 ```bash
 cargo test --all-features
@@ -56,6 +68,10 @@ cargo build --all-features            # on the crate's MSRV toolchain
 ```
 
 `llmserde` additionally must pass `cargo test --no-default-features --all-targets`.
+
+When editing the Rust examples in the README, run
+`python3 scripts/verify-readme-consumers.py --target-dir target/readme`.
+It uses cached Cargo dependencies and local sibling sources.
 
 ## What we look for
 

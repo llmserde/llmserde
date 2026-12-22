@@ -1,116 +1,56 @@
-# Maintaining llmserde
+# Maintaining LLMSerde
 
-Everything a new maintainer needs. This exists because the project has one
-maintainer and that is the largest risk to anyone depending on it — see
-`GOVERNANCE.md`. The goal is that picking this up requires reading, not
-archaeology.
-
-## The shape of the family
-
-Seven source repositories and one generated conformance distribution under [llmserde](https://github.com/llmserde), depending
-on each other through sibling `path` dependencies:
-
-```
-llmserde-jsonschema   ← no llmserde dependencies
-      ↑
-llmserde-providers    ← + schemars, via the `schema` feature
-      ↑
-llmserde              ← core sanitizer and SSE; providers are optional
-      ↑
-llmserde-typed · llmserde-client · llmserde-bindings
-                          ↑
-                    llmserde-cli
-```
-
-Clone them as siblings; CI reproduces that layout. `CONTRIBUTING.md` has the
-loop.
-
-## What each crate owns
-
-| Crate | Owns | Does not own |
-|---|---|---|
-| `llmserde` | JSON extraction, normalization, repair, SSE parsing | HTTP, async, provider semantics |
-| `llmserde-providers` | Canonical chat types, provider adapters, stream decoding | HTTP, retries, transcript state |
-| `llmserde-jsonschema` | Schema generation, constrained-output normalization, GBNF | Providers, transport |
-| `llmserde-typed` | The minimal typed API over `llmserde` | Everything else |
-| `llmserde-client` | HTTP transport, auth headers, SSE pumping | Retry policy, model aliases, orchestration |
-| `llmserde-cli` | The shell surface for the whole stack: parsing commands over the core, model calls over the client | Its own parsing policy, its own transport, any orchestration |
-| `llmserde-bindings` | PyO3 and NAPI wrappers | Its own parsing policy |
-
-The last two matter: the CLI and bindings previously reimplemented the pipeline
-and so bypassed the core's size limits. They now delegate. Keep it that way.
-
-`llmserde-client` is the only crate here that may depend on an HTTP stack. That
-is the point of it: keeping `reqwest` out of `llmserde-providers` is what lets
-the conversion layer be audited and embedded on its own, and
-`llmserde-client/tests/layering.rs` asserts the boundary in both directions.
-
-`llmserde-cli` is the client's human surface, and the pairing to hold: **the
-client is the programmatic execution surface, the CLI is the shell one.** The
-CLI depends on both `llmserde-client` and `llmserde` — a diamond, and a correct
-one, because `sanitize` and `validate` need no network and must not start a
-reactor to run. The line the CLI must not cross is orchestration: `chat` yes,
-`agent` / `graph` / `workflow` / `tool-loop` no. Those belong to caller applications, independently of this library.
-
-## The three principles
-
-Everything else follows from these. They are recorded as RFCs in
-`llmserde/docs/rfcs/`.
-
-1. **Approximations are opt-in and reported.** Anything that guesses defaults to
-   off and sets a flag on `ParseOutcome`. Never add silent recovery.
-2. **Fixtures come from vendors, never from our output.** A fixture written to
-   match the code cannot detect that the code is wrong. This is not theoretical:
-   it is how genuine OpenAI, Gemini and Anthropic payloads came to be rejected
-   while the suite was fully green.
-3. **Every externally controlled allocation is bounded.** Model output and
-   provider responses are attacker-influenceable. See `SECURITY.md`.
+[Contributor setup](CONTRIBUTING.md) · [Governance](GOVERNANCE.md) · [Compatibility](COMPATIBILITY_POLICY.md) · [Security](SECURITY.md)
 
 ## Reviewing a change
 
-Ask, in order:
+- Start with a failing input and a nearby example that should succeed.
+  Record where the expectation came from. For provider payloads, use an
+  upstream specification or a redacted capture. A round trip through the
+  same encoder and decoder can reproduce the same mistake on both sides.
+- Check time and allocation growth at the input limits. Keep the CLI and
+  bindings on the core parser so they do not bypass those limits.
+- Keep approximations opt-in and observable in the result. Add a case with
+  the option disabled. Check both the value and the report.
+- Run `cargo test --test chaos_corpus_tests` for historical regressions.
+  See [the test setup](docs/CONTRIBUTING-SETUP.md) for feature combinations.
 
-- **Can this test fail?** If a test cannot distinguish correct from incorrect
-  behaviour, it is not evidence. Three separate defects here survived tests that
-  could not fail — substring searches over GBNF, snake_case Gemini fixtures, and
-  gates nothing ran.
-- **Where did this expectation come from?** Vendor documentation or a captured
-  response, not a test run.
-- **What is the growth curve?** Three quadratic paths have been found in this
-  codebase. Two were denial of service at the default input cap.
-- **Does it guess?** If so, is it opt-in and reported?
+## What each crate owns
+
+| Component | Responsibility |
+| --- | --- |
+| [llmserde](README.md) | JSON parsing, acceptance reports and SSE event assembly |
+| [llmserde-typed](https://github.com/llmserde/llmserde-typed) | Convenience functions and per-type configuration |
+| [llmserde-jsonschema](https://github.com/llmserde/llmserde-jsonschema) | Schema generation, projection for providers and GBNF |
+| [llmserde-providers](https://github.com/llmserde/llmserde-providers) | Chat types, adapters and provider-specific stream decoding |
+| [llmserde-client](https://github.com/llmserde/llmserde-client) | HTTP, authentication headers and SSE transport |
+| [llmserde-cli](https://github.com/llmserde/llmserde-cli) | Local shell commands and model calls through the client |
+| [llmserde-bindings](https://github.com/llmserde/llmserde-bindings) | Python and Node bindings and runtime decoders |
+
+Keep HTTP dependencies in the client. The CLI uses the core directly for
+offline parsing. Applications own conversation state, retries and tool execution.
 
 ## Release
 
-Dependency order, on a `v*` tag per repository:
+Check [the release inputs](release/README.md) and [release record](docs/LAUNCH.md).
+Use the matching version tag in each repository. The Rust publication order
+follows the dependencies.
 
-```
-llmserde-jsonschema → llmserde-providers → llmserde → llmserde-typed
-                                                    → llmserde-client → llmserde-cli
-                                                    → llmserde-bindings
-```
-
-Publishing uses trusted publishing — crates.io, npm with provenance, PyPI — so
-there are no long-lived registry tokens. `llmserde-providers`' dev-dependency on
-`llmserde` is version-less on purpose: cargo omits version-less dev-dependencies
-from the published manifest, which is what breaks the publish-time cycle.
+1. Publish `llmserde-jsonschema`, then `llmserde-providers`, then `llmserde`.
+   The providers crate has a versionless dev-dependency on the core. Cargo omits
+   it when packaging, which avoids a publication cycle.
+2. Publish `llmserde-typed` and `llmserde-client` after the core. The CLI needs
+   the client first. The [bindings](https://github.com/llmserde/llmserde-bindings/blob/main/MAINTAINING.md)
+   have separate Python and npm packaging checks.
+3. Inspect the packaged README, homepage, documentation link, repository and
+   license. Install each candidate into a clean consumer and run the documented
+   examples. Repeat against the registry after publication. A working local
+   path dependency does not establish that a registry install will work.
 
 ## Scheduled jobs to watch
 
-| Job | Cadence | If it fails |
-|---|---|---|
-| `vendor-canary` | daily | A vendor dropped a field the decode depends on. It opens an issue. Treat as urgent — responses are about to stop decoding. |
-| `registry-consumer` | weekly | The published crate does not build for a fresh consumer. Almost always a packaging mistake. |
-| fuzz (in CI) | every push | A crash. `scripts/promote-fuzz-crashes.py` turns it into a corpus vector; commit that. |
-
-## The history worth knowing
-
-Two audits found substantial defects across extraction, streaming, schema
-handling and every provider's wire contract. Every one of them is retained as a
-regression vector in the Chaos Corpus with the version that fixed it, so the
-history is executable rather than anecdotal: `cargo test --test
-chaos_corpus_tests` replays them all.
-
-The lesson worth carrying forward is not any individual bug. It is that the test
-suite reported green throughout, because the fixtures had been written to agree
-with the implementation.
+| Check | What to investigate |
+| --- | --- |
+| Daily [vendor canary](https://github.com/llmserde/llmserde-providers/blob/main/PROVIDER_MAINTENANCE.md) | Inspect the changed declaration and test a representative payload before concluding that decoding broke. |
+| Weekly [registry consumer](.github/workflows/registry-consumer.yml) | Reproduce the failure in a fresh project using the published packages. |
+| [Fuzzing in CI](.github/workflows/ci.yml) | Follow the private reporting process for suspected vulnerabilities. Use [the promotion script](scripts/promote-fuzz-crashes.py) to retain safe regression inputs. |

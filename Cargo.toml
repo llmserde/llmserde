@@ -23,9 +23,7 @@ all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
 [features]
-# Empty by default. The architecture says sanitizer users should not pay for
-# provider code, and shipping a provider in `default` contradicted that: every
-# dependent compiled llmserde-providers whether or not it touched a provider.
+# Keep the parser independent of provider code unless a consumer opts in.
 default = []
 json5 = ["dep:json5"]
 # Log raw and normalized model output at TRACE. Off by default: those payloads

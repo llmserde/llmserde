@@ -31,8 +31,7 @@ pub use sse::{
 pub use sse_event::{SseAssembledEvent, SseEventAssembler, DEFAULT_MAX_EVENT_BYTES};
 pub use sse_reconnect::{ReconnectDecision, SseReconnectPolicy};
 
-/// Rich metadata about how a parse succeeded — lets callers distinguish a
-/// clean parse from a heroic salvage job.
+/// Parsed value and details about its origin and any recovery steps.
 #[derive(Debug, Clone)]
 #[non_exhaustive]
 pub struct ParseOutcome<T> {
@@ -40,7 +39,9 @@ pub struct ParseOutcome<T> {
     pub value: T,
     /// `true` if [`repair_truncated_json`] was needed to complete the JSON.
     pub was_repaired: bool,
-    /// `true` if the candidate was extracted from a markdown fence.
+    /// `true` when the selected candidate came from a Markdown code fence.
+    /// Selection from surrounding prose alone leaves this flag false. See
+    /// [`crate::parse_with_report`] for the `extract_candidate` operation.
     pub was_extracted: bool,
     /// `true` if the value was salvaged from inside a delimiter that never
     /// closed, and is therefore a fragment of truncated output rather than a
@@ -191,7 +192,7 @@ impl JsonSanitizer {
         )
     }
 
-    /// Extract and normalize JSON without deserializing.
+    /// Extract and normalize JSON without constructing an application value.
     ///
     /// Input must be valid UTF-8 because this API accepts `&str`.
     pub fn extract_json(&self, raw: &str) -> Result<String, SanitizeError> {

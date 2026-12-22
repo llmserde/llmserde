@@ -107,35 +107,17 @@ enum ScanState {
 /// Returns `Cow::Borrowed` when the input needs no modification (the common
 /// case for well-formed JSON), avoiding any heap allocation.
 ///
-/// Uses a single-pass lazy-copy algorithm with two optimizations:
-///
-/// 1. **`memchr`-accelerated scanning** — outside strings, the fast path
-///    jumps to the next potential trigger byte (`/`, `\r`, or `,`) using
-///    SIMD-accelerated `memchr3` instead of checking every byte. BOM detection
-///    is handled as a prefix check before the main loop. Content inside JSON
-///    strings is still scanned byte-by-byte to track escape state, but strings
-///    are typically short relative to the overall payload.
-///
-/// 2. **Pending-comma state machine** — instead of forward-scanning from each
-///    `,` to decide if it's trailing (the old `is_trailing_comma` lookahead),
-///    commas are held in a `pending_comma` flag. When the next meaningful
-///    token is a closer (`}` or `]`), the comma is silently dropped. Otherwise
-///    it's flushed to output. This eliminates all double-scanning and makes
-///    the entire normalize pass strictly O(n) with no per-comma lookahead.
+/// The fast path skips quoted strings and searches for potential edits.
+/// After the first trigger, a pending comma is kept until the next token
+/// reveals whether the comma precedes a closing delimiter.
 #[must_use]
 pub fn normalize(input: &str) -> Cow<'_, str> {
     let bytes = input.as_bytes();
     let len = bytes.len();
 
-    // ── Phase 1: quick prefix check for BOM ────────────────────────────
     let has_bom = len >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF;
 
-    // ── Phase 2: memchr-accelerated scan outside strings ──────────────
-    // Find the first position that requires normalization.
-    // Track string/escape context so content inside JSON strings never
-    // triggers a false positive.
-
-    // BOM anywhere (start or interior) requires the full state machine.
+    // The full scanner distinguishes a BOM in a string from one outside it.
     if has_bom || input.contains('\u{FEFF}') {
         return normalize_from(input, 0, false);
     }
@@ -258,7 +240,6 @@ pub fn normalize(input: &str) -> Cow<'_, str> {
         }
     };
 
-    // ── Phase 3: full state machine from trigger ──────────────────
     normalize_from(input, trigger, false)
 }
 

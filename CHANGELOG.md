@@ -1,7 +1,7 @@
 # Changelog
 
 The family changelog covers the six crates.io packages and the Python and
-Node bindings planned for `0.1.0`. Changes that span components are recorded
+Node bindings released as `0.1.0`. Changes that span components are recorded
 together. [Family changelog](docs/CHANGELOG.md)
 
 Individual components also keep their own release notes.

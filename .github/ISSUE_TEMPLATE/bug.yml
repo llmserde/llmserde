@@ -1,10 +1,13 @@
-name: Bug report
+name: Unexpected parser result or bug
 description: Help us reproduce an unexpected result from a parser, codec, client, or binding.
 body:
   - type: markdown
     attributes:
       value: |
-        This issue is public. Use synthetic data and remove credentials and private prompts.
+        This issue is public. Use a short synthetic reply. You can try it in the
+        [browser parser](https://llmserde.org/#try) without a model account.
+        **Save test includes the raw reply.** Keep files containing private prompts,
+        personal data or credentials off GitHub.
         For suspected vulnerabilities, including panics on untrusted input or bypassed limits,
         [report privately](https://github.com/llmserde/llmserde/blob/main/SECURITY.md#reporting-a-vulnerability).
   - type: input
@@ -18,13 +21,19 @@ body:
     id: reproduce
     attributes:
       label: How can we reproduce this?
-      description: Share a minimal example with synthetic input, a schema or target type, and any options you set.
+      description: Include the exact synthetic text, any non-default options and your target type or decoder if used.
+      placeholder: |
+        Input: {"tags":["rust"],"tags":["json"]}
+        Options: defaults, no decoder
     validations:
       required: true
   - type: textarea
     id: outcome
     attributes:
       label: What did you expect and what happened?
-      description: Include the relevant check or rejection code from the report if available.
+      description: Give the decision you expected, the one you observed and the relevant check or error code.
+      placeholder: |
+        Expected: duplicate_key before decoding
+        Observed: ...
     validations:
       required: true
